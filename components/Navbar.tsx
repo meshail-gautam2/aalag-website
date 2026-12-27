@@ -2,11 +2,16 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 
 import Logo from '@/components/Logo';
-import { NAV_LINKS } from '@/lib/site';
+import { NAV_LINKS, SITE } from '@/lib/site';
 
+/**
+ * A plain bar: the client's lockup, their six menu items, one action. No blur, no shadow,
+ * no divider. Once the page scrolls the bar takes a one-step tone change so it separates
+ * from white sections without a line.
+ */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -28,28 +33,32 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    if (open) window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-brand-dark/5 bg-white/85 shadow-sm backdrop-blur-md'
-          : 'border-b border-transparent bg-white'
+      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
+        scrolled || open ? 'bg-brand-mist' : 'bg-white'
       }`}
     >
-      <nav className="container-page flex h-16 items-center justify-between gap-4 md:h-[72px]">
-        <Logo size={38} />
+      <nav
+        aria-label="Main"
+        className="container-page flex h-16 items-center justify-between gap-6 md:h-[72px]"
+      >
+        <Logo size={40} />
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="nav-link"
+                className="text-[0.9375rem] font-medium text-brand-dark decoration-brand-accent underline-offset-[0.4em] transition-colors hover:underline"
               >
                 {link.label}
               </Link>
@@ -58,9 +67,15 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/#courses" className="btn-primary hidden !py-2.5 lg:inline-flex">
-            Get Started
-          </Link>
+          <a
+            href={SITE.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary hidden !min-h-[2.75rem] !px-5 !py-2 lg:inline-flex"
+          >
+            <MessageCircle size={17} aria-hidden="true" />
+            Enquire Now
+          </a>
 
           <button
             type="button"
@@ -68,36 +83,42 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-dark/10 text-brand-dark transition-colors hover:bg-brand-light lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-pill bg-brand-light text-brand-dark transition-colors hover:bg-brand-dark hover:text-white lg:hidden"
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: large type, full width, one action at the foot. */}
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-brand-dark/5 bg-white transition-[max-height,opacity] duration-300 lg:hidden ${
-          open ? 'max-h-[26rem] opacity-100' : 'max-h-0 opacity-0'
-        }`}
+        hidden={!open}
+        className="h-[calc(100dvh-4rem)] overflow-y-auto bg-brand-mist lg:hidden"
       >
-        <ul className="container-page flex flex-col gap-1 py-4">
+        <ul className="container-page flex flex-col py-6">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-3 text-base font-medium text-brand-dark transition-colors hover:bg-brand-light"
+                className="block py-3 text-[1.75rem] font-bold tracking-tight text-brand-dark transition-colors hover:text-brand-tealInk"
               >
                 {link.label}
               </Link>
             </li>
           ))}
-          <li className="pt-2">
-            <Link href="/#courses" onClick={() => setOpen(false)} className="btn-primary w-full">
-              Get Started
-            </Link>
+          <li className="pt-8">
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="btn-primary w-full"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Enquire Now
+            </a>
           </li>
         </ul>
       </div>

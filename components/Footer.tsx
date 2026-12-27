@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Instagram, Linkedin, Mail, MessageCircle, Phone, Youtube } from 'lucide-react';
+import { Instagram, Linkedin, Youtube } from 'lucide-react';
 
 import Logo from '@/components/Logo';
 import { courses } from '@/lib/courses';
@@ -11,22 +11,26 @@ const SOCIALS = [
   { icon: Linkedin, label: 'LinkedIn', href: SITE.socials.linkedin },
 ];
 
+const linkClass = 'text-white/80 transition-colors hover:text-brand-accent';
+
+/**
+ * The close: the client's tagline returns at full width (pinned to one line), then the
+ * lockup, the menu, the programmes and the contact details.
+ */
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark">
-      <div className="container-page py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
-          <div>
-            <Logo size={44} tone="light" showDescriptor={false} />
-            <p className="mt-4 font-heading text-sm font-bold text-brand-accent">
-              {SITE.tagline}
-            </p>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/55">
-              {SITE.descriptor}
-            </p>
-            <p className="mt-3 font-heading text-sm font-bold text-white">Learn • Grow • Succeed</p>
+    <footer className="bg-brand-dark text-white">
+      <div className="container-page pb-10 pt-20 lg:pt-28">
+        <p className="w-wide tagline-fit whitespace-nowrap font-extrabold leading-none tracking-[-0.04em]">
+          {SITE.tagline}
+        </p>
 
-            <div className="mt-5 flex items-center gap-2.5">
+        <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <Logo size={48} tone="light" showDescriptor={false} />
+            <p className="mt-5 text-white/80">{SITE.descriptor}</p>
+            <p className="mt-1 font-bold">Learn • Grow • Succeed</p>
+            <div className="mt-6 flex gap-2">
               {SOCIALS.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
@@ -34,25 +38,22 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-all hover:border-brand-accent hover:text-brand-accent"
+                  className="flex h-11 w-11 items-center justify-center rounded-pill bg-white/10 text-white transition-colors hover:bg-brand-accent hover:text-brand-dark"
                 >
-                  <Icon size={16} aria-hidden="true" />
+                  <Icon size={18} aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
 
-          <nav aria-labelledby="footer-links">
-            <h2 id="footer-links" className="font-heading text-sm font-bold text-white">
+          <nav aria-labelledby="footer-links" className="lg:col-span-2 lg:col-start-6">
+            <h2 id="footer-links" className="font-bold">
               Quick Links
             </h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-5 space-y-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/55 transition-colors hover:text-brand-accent"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
@@ -60,17 +61,14 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-labelledby="footer-courses">
-            <h2 id="footer-courses" className="font-heading text-sm font-bold text-white">
+          <nav aria-labelledby="footer-courses" className="lg:col-span-2">
+            <h2 id="footer-courses" className="font-bold">
               Programmes
             </h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-5 space-y-3">
               {courses.map((course) => (
                 <li key={course.slug}>
-                  <Link
-                    href={`/courses/${course.slug}`}
-                    className="text-sm text-white/55 transition-colors hover:text-brand-accent"
-                  >
+                  <Link href={`/courses/${course.slug}`} className={linkClass}>
                     {course.title}
                   </Link>
                 </li>
@@ -78,35 +76,26 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <h2 className="font-heading text-sm font-bold text-white">Get In Touch</h2>
-            <ul className="mt-4 space-y-3 text-sm text-white/55">
+          <div className="lg:col-span-3">
+            <h2 className="font-bold">Get In Touch</h2>
+            <ul className="mt-5 space-y-3">
               <li>
                 <a
                   href={SITE.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-brand-accent"
+                  className={linkClass}
                 >
-                  <MessageCircle size={15} aria-hidden="true" />
                   WhatsApp us
                 </a>
               </li>
               <li>
-                <a
-                  href={`tel:+${SITE.phoneDigits}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-brand-accent"
-                >
-                  <Phone size={15} aria-hidden="true" />
+                <a href={`tel:+${SITE.phoneDigits}`} className={`${linkClass} tabular`}>
                   {SITE.phone}
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2 break-all transition-colors hover:text-brand-accent"
-                >
-                  <Mail size={15} aria-hidden="true" />
+                <a href={`mailto:${SITE.email}`} className={`${linkClass} break-all`}>
                   {SITE.email}
                 </a>
               </li>
@@ -114,14 +103,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-between">
-          <p className="text-center text-xs text-white/40 sm:text-left">
-            © 2026 All About Learn And Grow (AALAG). All Rights Reserved.
-          </p>
-          <Link
-            href="/privacy"
-            className="text-xs text-white/40 transition-colors hover:text-brand-accent"
-          >
+        <div className="mt-20 flex flex-col gap-3 text-[0.9375rem] text-white/70 sm:flex-row sm:justify-between">
+          <p>© 2026 All About Learn And Grow (AALAG). All Rights Reserved.</p>
+          <Link href="/privacy" className="transition-colors hover:text-brand-accent">
             Privacy Policy
           </Link>
         </div>

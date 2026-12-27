@@ -15,8 +15,18 @@ import { useEffect } from 'react';
  * makes the effect self-healing under Fast Refresh and any client-side re-render.
  * Re-observing an element already being watched is a no-op, so re-scanning is cheap.
  */
+declare global {
+  interface Window {
+    __aalagReveal?: boolean;
+  }
+}
+
 export default function RevealOnScroll() {
   useEffect(() => {
+    // Tells the head script's fail-safe that reveals are running. If the fail-safe has
+    // already fired (very slow load), html.js is gone and content simply stays visible.
+    window.__aalagReveal = true;
+
     const revealAll = () => {
       document
         .querySelectorAll<HTMLElement>('.reveal:not(.is-visible)')

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, Mail, MessageCircle, Phone } from 'lucide-react';
 
-import Aurora from '@/components/Aurora';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -23,9 +22,9 @@ const LAST_UPDATED = '5 October 2026';
  */
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="reveal mt-10">
-      <h2 className="font-heading text-xl font-bold text-brand-dark sm:text-2xl">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+    <section className="reveal mt-14">
+      <h2 className="t-h3">{title}</h2>
+      <div className="mt-4 space-y-4 leading-relaxed text-brand-dark">
         {children}
       </div>
     </section>
@@ -36,11 +35,8 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
-          <span
-            aria-hidden="true"
-            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
-          />
+        <li key={item} className="flex gap-3.5">
+          <span aria-hidden="true" className="dot text-brand-dark" />
           {item}
         </li>
       ))}
@@ -51,29 +47,29 @@ function Bullets({ items }: { items: string[] }) {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="bg-brand-mesh grain relative isolate overflow-hidden">
-        <Aurora variant="soft" />
-        <div aria-hidden="true" className="bg-grid-faint absolute inset-0 opacity-60" />
-
-        <div className="container-page relative py-12 md:py-16">
+      <section aria-labelledby="privacy-title" className="bg-brand-light">
+        <div className="container-page pb-16 pt-10 lg:pb-24 lg:pt-14">
           <Link
             href="/#home"
-            className="inline-flex items-center gap-2 text-sm font-medium text-white/60 transition-colors hover:text-brand-accent"
+            className="inline-flex min-h-[2.75rem] items-center gap-2 font-semibold underline decoration-brand-accent decoration-2 underline-offset-[0.22em]"
           >
-            <ArrowLeft size={16} aria-hidden="true" />
+            <ArrowLeft size={17} aria-hidden="true" />
             Back to home
           </Link>
 
-          <h1 className="mt-8 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+          <h1
+            id="privacy-title"
+            className="mt-10 text-[clamp(2.5rem,6.2vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]"
+          >
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-white/60">Last updated: {LAST_UPDATED}</p>
+          <p className="mt-5 text-brand-muted">Last updated: {LAST_UPDATED}</p>
         </div>
       </section>
 
       <section className="section-pad bg-white">
-        <div className="container-page max-w-3xl">
-          <p className="reveal text-base leading-relaxed text-brand-dark/80">
+        <div className="container-page [&>*]:max-w-[46rem]">
+          <p className="reveal t-statement">
             This page describes how this website handles information.
           </p>
 
@@ -108,7 +104,7 @@ export default function PrivacyPage() {
                 href="https://www.jotform.com/privacy/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-brand-accentDark underline decoration-brand-accent/40 underline-offset-2"
+                className="link"
               >
                 JotForm&rsquo;s privacy policy
               </a>
@@ -136,40 +132,40 @@ export default function PrivacyPage() {
               For any question about this page, or about information you have sent us, contact
               All About Learn And Grow:
             </p>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-4 space-y-3">
               <li>
                 <a
                   href={SITE.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-medium text-brand-dark transition-colors hover:text-brand-accentDark"
+                  className="inline-flex items-center gap-2.5 font-bold transition-colors hover:text-brand-tealInk"
                 >
-                  <MessageCircle size={16} className="text-brand-accentDark" aria-hidden="true" />
+                  <MessageCircle size={16} aria-hidden="true" />
                   WhatsApp
                 </a>
               </li>
               <li>
                 <a
                   href={`tel:+${SITE.phoneDigits}`}
-                  className="inline-flex items-center gap-2 font-medium text-brand-dark transition-colors hover:text-brand-accentDark"
+                  className="inline-flex items-center gap-2.5 font-bold transition-colors hover:text-brand-tealInk"
                 >
-                  <Phone size={16} className="text-brand-accentDark" aria-hidden="true" />
+                  <Phone size={16} aria-hidden="true" />
                   {SITE.phone}
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2 break-all font-medium text-brand-dark transition-colors hover:text-brand-accentDark"
+                  className="inline-flex items-center gap-2.5 break-all font-bold transition-colors hover:text-brand-tealInk"
                 >
-                  <Mail size={16} className="text-brand-accentDark" aria-hidden="true" />
+                  <Mail size={16} aria-hidden="true" />
                   {SITE.email}
                 </a>
               </li>
             </ul>
           </Section>
 
-          <div className="reveal mt-12 border-t border-brand-dark/[0.07] pt-8">
+          <div className="reveal mt-16">
             <Link href="/#home" className="btn-ghost">
               <ArrowLeft size={16} aria-hidden="true" />
               Back to home

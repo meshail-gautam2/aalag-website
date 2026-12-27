@@ -1,13 +1,10 @@
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import { ArrowRight } from 'lucide-react';
 
-import Aurora from '@/components/Aurora';
-import SectionHeading from '@/components/SectionHeading';
+/** The client's learning model and audiences, word for word. */
+const CYCLE = ['Learn', 'Practice', 'Assess', 'Improve', 'Grow'];
 
-/**
- * The client's learning model, exactly as stated in the brief:
- * Learn -> Practice -> Assess -> Improve -> Grow.
- */
-const FLOW = [
+const COMBINES = [
   'Concepts',
   'Practical Examples',
   'Activities & Assignments',
@@ -15,8 +12,6 @@ const FLOW = [
   'Feedback & Improvement',
   'Skill Development',
 ];
-
-const CYCLE = ['Learn', 'Practice', 'Assess', 'Improve', 'Grow'];
 
 const PERSONAS = [
   { title: 'Students', body: 'Build professional skills alongside your academic education.' },
@@ -35,76 +30,79 @@ const PERSONAS = [
   },
 ];
 
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+
 export default function LearningApproach() {
   return (
-    <section id="approach" className="bg-brand-mesh grain section-pad relative isolate overflow-hidden">
-      <Aurora variant="soft" />
-      <div aria-hidden="true" className="bg-grid-faint absolute inset-0 opacity-50" />
+    <section
+      id="approach"
+      aria-labelledby="approach-title"
+      className="section-pad bg-brand-dark text-white"
+    >
+      <div className="container-page">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <h2 id="approach-title" className="t-h2 reveal lg:col-span-5">
+            Our Learning Approach
+          </h2>
+          <p className="t-statement reveal text-white lg:col-span-6 lg:col-start-7 lg:pt-2" style={delay(80)}>
+            We believe effective learning goes beyond watching lessons.
+          </p>
+        </div>
 
-      <div className="container-page relative">
-        <SectionHeading
-          eyebrow="Our Learning Approach"
-          title="Effective learning goes beyond watching lessons"
-          subtitle="Every programme runs the same loop, so knowledge turns into a skill you can actually apply."
-          tone="light"
-        />
-
-        {/* The cycle */}
-        <div className="reveal mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        {/* The cycle, set as the section's one large figure. */}
+        <ol
+          aria-label="The learning cycle"
+          className="w-extra mt-16 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[clamp(2.25rem,6.4vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.04em] lg:mt-24"
+        >
           {CYCLE.map((step, index) => (
-            <div key={step} className="flex items-center gap-2 sm:gap-3">
-              <span className="rounded-lg border border-brand-accent/30 bg-brand-accent/10 px-3.5 py-2 font-heading text-sm font-bold text-brand-accent sm:px-5 sm:py-2.5 sm:text-base">
+            <li
+              key={step}
+              className="reveal flex items-baseline gap-x-4"
+              style={delay(index * 90)}
+            >
+              <span className={index === CYCLE.length - 1 ? 'text-brand-accent' : 'text-white'}>
                 {step}
               </span>
               {index < CYCLE.length - 1 && (
-                <ArrowRight size={16} className="text-white/30" aria-hidden="true" />
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* The flow */}
-        <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {FLOW.map((step, index) => (
-            <li
-              key={step}
-              className="reveal relative flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-accent font-heading text-xs font-bold text-brand-dark"
-              >
-                {index + 1}
-              </span>
-              <p className="font-heading text-sm font-bold text-white">{step}</p>
-              {index < FLOW.length - 1 && (
-                <ArrowDown
-                  size={14}
+                <ArrowRight
                   aria-hidden="true"
-                  className="absolute -bottom-[0.6rem] left-8 z-10 text-brand-accent/50 sm:hidden"
+                  strokeWidth={2.75}
+                  className="h-[0.55em] w-[0.55em] self-center text-white/40"
                 />
               )}
             </li>
           ))}
         </ol>
 
-        {/* Who can learn with us */}
-        <div className="mt-16">
-          <h3 className="reveal text-center font-heading text-2xl font-extrabold text-white sm:text-3xl">
-            Who Can Learn With Us?
-          </h3>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {PERSONAS.map((persona) => (
-              <div
-                key={persona.title}
-                className="reveal rounded-xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-brand-accent/40"
+        <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12">
+          <h3 className="t-h3 reveal lg:col-span-4">Our approach combines</h3>
+          <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
+            {COMBINES.map((item, index) => (
+              <li
+                key={item}
+                className="reveal flex gap-3.5 text-lg font-semibold leading-snug"
+                style={delay(index * 60)}
               >
-                <p className="font-heading text-sm font-bold text-brand-accent">{persona.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{persona.body}</p>
-              </div>
+                <span aria-hidden="true" className="dot text-brand-accent" />
+                {item}
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+
+        {/* Who can learn: a tone step inside the navy field. */}
+        <div className="mt-24 bg-white/[0.07] p-7 sm:p-10 lg:mt-32 lg:p-14">
+          <h3 className="t-h2 reveal">Who Can Learn With Us?</h3>
+          <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+            {PERSONAS.map((persona, index) => (
+              <li key={persona.title} className="reveal" style={delay(index * 70)}>
+                <h4 className="text-xl font-bold leading-tight tracking-tight text-brand-accent">
+                  {persona.title}
+                </h4>
+                <p className="mt-3 leading-relaxed text-white/85">{persona.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

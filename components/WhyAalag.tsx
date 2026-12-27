@@ -1,106 +1,70 @@
-import {
-  BookOpenCheck,
-  CalendarCheck,
-  CircleHelp,
-  ClipboardList,
-  FileText,
-  GraduationCap,
-  Headphones,
-  Infinity as InfinityIcon,
-  LineChart,
-  Repeat,
-  Target,
-  Timer,
-  UserCog,
-} from 'lucide-react';
+import type { CSSProperties } from 'react';
 
-import SectionHeading from '@/components/SectionHeading';
-
+/** The client's five reasons and learner-support list, word for word. */
 const REASONS = [
   {
-    icon: BookOpenCheck,
     title: 'Practical Learning',
     body: 'Focus on concepts that can be applied in real-world situations.',
   },
+  { title: 'Flexible Learning', body: 'Learn without putting your work or studies on hold.' },
+  { title: 'Personalized Support', body: 'Get guidance throughout your learning journey.' },
+  { title: 'Career Focus', body: 'Develop skills relevant to professional growth.' },
   {
-    icon: Timer,
-    title: 'Flexible Learning',
-    body: 'Learn without putting your work or studies on hold.',
-  },
-  {
-    icon: UserCog,
-    title: 'Personalized Support',
-    body: 'Get guidance throughout your learning journey.',
-  },
-  {
-    icon: Target,
-    title: 'Career Focus',
-    body: 'Develop skills relevant to professional growth.',
-  },
-  {
-    icon: Repeat,
     title: 'Continuous Learning',
     body: 'Keep upgrading your knowledge as workplace requirements evolve.',
   },
 ];
 
 const SUPPORT = [
-  { icon: CalendarCheck, label: 'Course orientation' },
-  { icon: ClipboardList, label: 'Training schedule' },
-  { icon: FileText, label: 'Learning materials' },
-  { icon: ClipboardList, label: 'Assignments' },
-  { icon: LineChart, label: 'Assessments' },
-  { icon: CircleHelp, label: 'Doubt clarification' },
-  { icon: LineChart, label: 'Progress guidance' },
-  { icon: GraduationCap, label: 'Course completion support' },
-  { icon: Headphones, label: 'Career-focused guidance' },
+  'Course orientation',
+  'Training schedule',
+  'Learning materials',
+  'Assignments',
+  'Assessments',
+  'Doubt clarification',
+  'Progress guidance',
+  'Course completion support',
+  'Career-focused guidance',
 ];
+
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function WhyAalag() {
   return (
-    <section id="why" className="section-pad bg-brand-light">
+    <section id="why" aria-labelledby="why-title" className="section-pad bg-white">
       <div className="container-page">
-        <SectionHeading
-          eyebrow="Why AALAG?"
-          title="Learning that respects your time"
-          subtitle="Five things every AALAG programme is built around — and the support that comes with it."
-        />
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {REASONS.map(({ icon: Icon, title, body }) => (
-            <article
-              key={title}
-              className="reveal card flex flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-accent/15 text-brand-accentDark">
-                <Icon size={21} aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-heading text-base font-bold text-brand-dark">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-brand-muted">{body}</p>
-            </article>
-          ))}
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <h2 id="why-title" className="t-h2 reveal lg:col-span-5">
+            Why AALAG?
+          </h2>
+          <p className="t-statement reveal lg:col-span-6 lg:col-start-7 lg:pt-2" style={delay(80)}>
+            We help students and working professionals build practical skills that can support
+            their academic and career goals.
+          </p>
         </div>
 
-        {/* Learner support */}
-        <div className="reveal mt-14 rounded-2xl border border-brand-dark/[0.07] bg-white p-7 sm:p-9">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="font-heading text-xl font-bold text-brand-dark sm:text-2xl">
-              Learner Support
-            </h3>
-            <p className="flex items-center gap-1.5 text-sm text-brand-muted">
-              <InfinityIcon size={15} className="text-brand-accentDark" aria-hidden="true" />
-              Throughout your training journey
-            </p>
-          </div>
+        {/* Five reasons as a row of large words, each with its one line. */}
+        <ul className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-5">
+          {REASONS.map((reason, index) => (
+            <li key={reason.title} className="reveal" style={delay(index * 70)}>
+              <h3 className="text-[1.5rem] font-extrabold leading-[1.05] tracking-[-0.025em]">
+                {reason.title}
+              </h3>
+              <p className="mt-3 leading-relaxed text-brand-dark">{reason.body}</p>
+            </li>
+          ))}
+        </ul>
 
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SUPPORT.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex items-center gap-3 rounded-lg bg-brand-light px-4 py-3 text-sm font-medium text-brand-dark"
-              >
-                <Icon size={16} className="shrink-0 text-brand-accentDark" aria-hidden="true" />
-                {label}
+        <div className="mt-24 grid gap-10 bg-brand-light p-7 sm:p-10 lg:mt-32 lg:grid-cols-12 lg:p-14">
+          <div className="reveal lg:col-span-4">
+            <h3 className="t-h3">Learner Support</h3>
+            <p className="mt-3 text-brand-muted">Our learner support may include:</p>
+          </div>
+          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
+            {SUPPORT.map((item) => (
+              <li key={item} className="reveal flex gap-3.5 font-semibold leading-snug">
+                <span aria-hidden="true" className="dot text-brand-dark" />
+                {item}
               </li>
             ))}
           </ul>

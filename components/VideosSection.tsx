@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 
-import GradientPlaceholder from '@/components/GradientPlaceholder';
 import SectionHeading from '@/components/SectionHeading';
 
 /**
@@ -97,7 +96,7 @@ function VideoCard({
   const id = video.youtube ? youtubeId(video.youtube) : null;
 
   return (
-    <article className="reveal card overflow-hidden">
+    <article className="reveal bg-white">
       <div className="relative aspect-video w-full bg-brand-dark">
         {playing ? (
           /* youtube-nocookie + the iframe only mounted on click: nothing is requested
@@ -114,41 +113,29 @@ function VideoCard({
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="group block h-full w-full text-left"
+            className="group relative block h-full w-full text-left"
+            style={{ background: palette[0] }}
             aria-label={`Play video: ${video.title}`}
           >
-            <GradientPlaceholder from={palette[0]} to={palette[1]} className="h-full w-full">
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-brand-dark shadow-lift transition-transform duration-300 group-hover:scale-110">
-                  <Play size={24} className="ml-0.5 fill-brand-dark" aria-hidden="true" />
-                </span>
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-16 w-16 items-center justify-center rounded-pill bg-brand-dark text-white transition-transform duration-300 group-hover:scale-110">
+                <Play size={24} className="ml-0.5 fill-white" aria-hidden="true" />
               </span>
-              <span className="absolute left-4 top-4 inline-flex items-center rounded-md bg-brand-dark/60 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                {video.topic}
-              </span>
-            </GradientPlaceholder>
+            </span>
+            <span className="absolute left-5 top-5 font-semibold text-brand-dark">{video.topic}</span>
           </button>
         ) : (
           /* PLACEHOLDER: no YouTube link set yet. Add one to `youtube` above and this
              becomes a real, playable embed with no other change. */
-          <GradientPlaceholder from={palette[0]} to={palette[1]} className="h-full w-full">
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-white/80 backdrop-blur-sm">
-                <Play size={24} className="ml-0.5" aria-hidden="true" />
-              </span>
-            </span>
-            <span className="absolute left-4 top-4 inline-flex items-center rounded-md bg-brand-dark/60 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-              {video.topic}
-            </span>
-            <span className="absolute bottom-4 right-4 inline-flex items-center rounded-md bg-brand-dark/70 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/80 backdrop-blur-sm">
-              Coming soon
-            </span>
-          </GradientPlaceholder>
+          <div className="relative h-full w-full" style={{ background: palette[0] }}>
+            <span className="absolute left-5 top-5 font-semibold text-brand-dark">{video.topic}</span>
+            <span className="absolute bottom-5 left-5 font-semibold text-brand-dark">Coming soon</span>
+          </div>
         )}
       </div>
 
       <div className="p-5">
-        <h3 className="font-heading text-base font-bold leading-snug text-brand-dark">
+        <h3 className="t-h3">
           {video.title}
         </h3>
       </div>
@@ -161,9 +148,7 @@ export default function VideosSection() {
     <section id="videos" className="section-pad bg-brand-light">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Video Library"
           title="Learn From Our Sessions"
-          subtitle="Recorded teaching from our programmes — a look at how we explain things before you enrol."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">

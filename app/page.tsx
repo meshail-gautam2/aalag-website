@@ -10,7 +10,6 @@ import SectionHeading from '@/components/SectionHeading';
 import SectionRail from '@/components/SectionRail';
 import ServicesSection from '@/components/ServicesSection';
 import Testimonials from '@/components/Testimonials';
-import TopicTicker from '@/components/TopicTicker';
 import WhyAalag from '@/components/WhyAalag';
 import { courses } from '@/lib/courses';
 
@@ -19,23 +18,23 @@ export default function HomePage() {
     <>
       <SectionRail />
       <Hero />
-      <TopicTicker />
       <AboutSection />
 
-      <section id="courses" className="section-pad bg-brand-light">
+      <section id="courses" aria-labelledby="courses-title" className="section-pad bg-brand-light">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Our Courses"
-            title="Programmes built for working people"
-            subtitle="Structured, instructor-led training across HR, data, analytics and digital skills. Each programme runs to 20 sessions with a brochure you can download."
+            id="courses-title"
+            title="Our Courses"
+            intro="Each programme runs to 20 online sessions in 8 parts, with a brochure you can download."
           />
 
-          <div className="mt-12">
+          <div className="reveal mt-14 lg:mt-20">
             <CourseCarousel courses={courses} />
           </div>
         </div>
       </section>
 
+      {/* Owner request: reviews sit directly above the topic catalogue. */}
       <Testimonials />
       <CourseCatalogue />
 
@@ -44,8 +43,8 @@ export default function HomePage() {
       <LearningApproach />
       <WhyAalag />
       {/* Video library is parked until the client supplies YouTube links.
-          To bring it back: restore the import and render <VideosSection /> here —
-          components/VideosSection.tsx is unchanged and ready. */}
+          To bring it back: import VideosSection and render it here —
+          components/VideosSection.tsx is ready. */}
       <FAQ />
       <ContactSection />
     </>

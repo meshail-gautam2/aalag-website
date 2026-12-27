@@ -1,65 +1,67 @@
+import type { CSSProperties } from 'react';
 import { MessageCircle } from 'lucide-react';
 
+import SectionHeading from '@/components/SectionHeading';
 import { CATALOGUE } from '@/lib/courses';
 import { SITE } from '@/lib/site';
 
 /**
- * The full list of training areas from the client's brief. The carousel above shows the
- * programmes that have a published brochure and a detail page; this is everything else
- * AALAG trains on. Add a topic by editing CATALOGUE in lib/courses.ts.
+ * Every training area from the client's content document, on a navy field, set as an index
+ * of type rather than chips in cards. Add a topic by editing CATALOGUE in lib/courses.ts.
  */
 export default function CourseCatalogue() {
+  const total = CATALOGUE.reduce((sum, group) => sum + group.topics.length, 0);
+
   return (
-    <section id="catalogue" className="section-pad bg-brand-light">
+    <section
+      id="catalogue"
+      aria-labelledby="catalogue-title"
+      className="section-pad bg-brand-dark text-white"
+    >
       <div className="container-page">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <h2 className="font-heading text-3xl font-extrabold text-brand-dark sm:text-4xl">
-            Learn Skills That Matter
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-brand-muted">
-            Explore our training programs across different professional and technical areas.
-          </p>
+        <SectionHeading
+          id="catalogue-title"
+          tone="light"
+          title="Learn Skills That Matter"
+          intro={`Explore our training programs across different professional and technical areas: ${total} topics in ${CATALOGUE.length} areas.`}
+        />
+
+        <div className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5">
+          {CATALOGUE.map((group, index) => (
+            <section
+              key={group.id}
+              aria-labelledby={`cat-${group.id}`}
+              className="reveal"
+              style={{ '--d': `${index * 70}ms` } as CSSProperties}
+            >
+              <h3
+                id={`cat-${group.id}`}
+                className="min-h-[2.6em] text-xl font-bold leading-tight tracking-tight text-brand-accent"
+              >
+                {group.title}
+              </h3>
+              <ul className="mt-5 space-y-2.5">
+                {group.topics.map((topic) => (
+                  <li key={topic} className="leading-snug text-white">
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {CATALOGUE.map((group) => (
-          <section
-            key={group.id}
-            className="reveal card flex flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
-          >
-            <h4 className="font-heading text-base font-bold text-brand-dark">{group.title}</h4>
-
-            <ul className="mt-4 flex flex-wrap gap-1.5">
-              {group.topics.map((topic) => (
-                <li
-                  key={topic}
-                  className="rounded-md bg-brand-light px-2.5 py-1 text-xs font-medium text-brand-dark/75"
-                >
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        <div className="reveal flex flex-col justify-center rounded-xl bg-brand-dark p-6 text-center">
-          <p className="font-heading text-lg font-bold text-white">
-            Looking for something else?
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-white/65">
-            Tell us the skill you want to build and we will point you to the right programme or
-            schedule a cohort for your team.
-          </p>
+        <div className="reveal mt-20 flex flex-col gap-6 bg-white/[0.07] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <p className="t-h3 max-w-xl">Want to learn one of these? Ask us about the next batch.</p>
           <a
             href={SITE.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary mt-5"
+            className="btn-primary shrink-0"
           >
-            <MessageCircle size={16} aria-hidden="true" />
+            <MessageCircle size={18} aria-hidden="true" />
             Ask About a Course
           </a>
-        </div>
         </div>
       </div>
     </section>

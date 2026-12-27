@@ -1,38 +1,26 @@
 'use client';
 
-import { useState } from 'react';
-import {
-  BookOpen,
-  CheckCircle2,
-  ChevronDown,
-  ClipboardCheck,
-  GraduationCap,
-  Target,
-  Users,
-} from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Plus } from 'lucide-react';
 
 import type { Course } from '@/lib/courses';
 import { totalSessions } from '@/lib/courses';
 
 const TABS = [
-  { id: 'overview', label: 'Overview', icon: BookOpen },
-  { id: 'curriculum', label: 'Curriculum', icon: GraduationCap },
-  { id: 'delivery', label: 'Delivery & Assessment', icon: ClipboardCheck },
+  { id: 'overview', label: 'Overview' },
+  { id: 'curriculum', label: 'Curriculum' },
+  { id: 'delivery', label: 'Delivery & Assessment' },
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
 
-function Bullets({ items }: { items: string[] }) {
+function Bullets({ items, columns = true }: { items: string[]; columns?: boolean }) {
   return (
-    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+    <ul className={`mt-6 grid gap-x-10 gap-y-4 ${columns ? 'sm:grid-cols-2' : ''}`}>
       {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
-          <CheckCircle2
-            size={18}
-            className="mt-0.5 shrink-0 text-brand-accentDark"
-            aria-hidden="true"
-          />
-          <span className="text-sm leading-relaxed text-brand-dark/80">{item}</span>
+        <li key={item} className="flex gap-3.5 leading-relaxed text-brand-dark">
+          <span aria-hidden="true" className="dot text-brand-dark" />
+          {item}
         </li>
       ))}
     </ul>
@@ -42,90 +30,81 @@ function Bullets({ items }: { items: string[] }) {
 export default function CourseDetailTabs({ course }: { course: Course }) {
   const [tab, setTab] = useState<TabId>('overview');
   const [openModule, setOpenModule] = useState<number | null>(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Arrow keys move between tabs, as the tab pattern expects.
+  const onTabKey = (event: React.KeyboardEvent, index: number) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const next = (index + step + TABS.length) % TABS.length;
+    setTab(TABS[next].id);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <div>
-      {/* Tab bar */}
-      <div
-        role="tablist"
-        aria-label="Course information"
-        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-brand-dark/[0.08]"
-      >
-        {TABS.map(({ id, label, icon: Icon }) => {
+      <div role="tablist" aria-label="Course information" className="flex flex-wrap gap-2">
+        {TABS.map(({ id, label }, index) => {
           const active = tab === id;
           return (
             <button
               key={id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
               type="button"
               role="tab"
               id={`tab-${id}`}
               aria-selected={active}
               aria-controls={`panel-${id}`}
+              tabIndex={active ? 0 : -1}
               onClick={() => setTab(id)}
-              className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
+              onKeyDown={(event) => onTabKey(event, index)}
+              className={`min-h-[2.75rem] rounded-pill px-5 font-semibold transition-colors duration-200 ${
                 active
-                  ? 'border-brand-accent text-brand-dark'
-                  : 'border-transparent text-brand-muted hover:text-brand-dark'
+                  ? 'bg-brand-dark text-white'
+                  : 'bg-brand-light text-brand-dark hover:bg-brand-dark hover:text-white'
               }`}
             >
-              <Icon size={16} aria-hidden="true" />
               {label}
             </button>
           );
         })}
       </div>
 
-      {/* Overview */}
       {tab === 'overview' && (
-        <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" className="pt-8">
-          <h2 className="font-heading text-xl font-bold text-brand-dark">About this programme</h2>
-          <p className="mt-3 text-base leading-relaxed text-brand-muted">{course.description}</p>
+        <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" className="pt-12">
+          <h2 className="t-h3">About this programme</h2>
+          <p className="mt-4 max-w-[68ch] leading-relaxed text-brand-dark">{course.description}</p>
 
           {course.goal && (
-            <div className="mt-6 rounded-xl border-l-4 border-brand-accent bg-brand-light p-5">
-              <p className="flex items-center gap-2 font-heading text-sm font-bold text-brand-dark">
-                <Target size={16} className="text-brand-accentDark" aria-hidden="true" />
-                Programme goal
+            <div className="mt-10 bg-brand-light p-7 sm:p-8">
+              <h3 className="font-bold">Programme goal</h3>
+              <p className="mt-3 max-w-[60ch] text-[1.1875rem] font-medium leading-relaxed">
+                {course.goal}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-muted">{course.goal}</p>
             </div>
           )}
 
           {course.outcomes && course.outcomes.length > 0 && (
-            <div className="mt-10">
-              <h3 className="font-heading text-lg font-bold text-brand-dark">
-                What you will be able to do
-              </h3>
+            <div className="mt-14">
+              <h3 className="t-h3">What you will be able to do</h3>
               <Bullets items={course.outcomes} />
             </div>
           )}
 
           {course.audience && course.audience.length > 0 && (
-            <div className="mt-10 rounded-xl bg-brand-light p-6">
-              <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-brand-dark">
-                <Users size={18} className="text-brand-accentDark" aria-hidden="true" />
-                Who should attend
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {course.audience.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-brand-muted">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-14">
+              <h3 className="t-h3">Who should attend</h3>
+              <Bullets items={course.audience} />
             </div>
           )}
 
           {course.prerequisites && (
-            <div className="mt-6">
-              <h3 className="font-heading text-sm font-bold uppercase tracking-wide text-brand-dark">
-                What you need
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+            <div className="mt-14">
+              <h3 className="t-h3">What you need</h3>
+              <p className="mt-4 max-w-[68ch] leading-relaxed text-brand-dark">
                 {course.prerequisites}
               </p>
             </div>
@@ -133,65 +112,64 @@ export default function CourseDetailTabs({ course }: { course: Course }) {
         </div>
       )}
 
-      {/* Curriculum */}
       {tab === 'curriculum' && (
         <div
           id="panel-curriculum"
           role="tabpanel"
           aria-labelledby="tab-curriculum"
-          className="pt-8"
+          className="pt-12"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-heading text-xl font-bold text-brand-dark">The curriculum</h2>
-            <p className="text-sm text-brand-muted">
-              {course.modules.length} parts · {totalSessions(course)} sessions
-            </p>
-          </div>
+          <h2 className="t-h3">
+            The curriculum: {course.modules.length} parts, {totalSessions(course)} sessions
+          </h2>
 
-          <div className="mt-5 divide-y divide-brand-dark/[0.07] overflow-hidden rounded-xl border border-brand-dark/[0.07]">
+          <div className="mt-8 space-y-2">
             {course.modules.map((module, index) => {
               const isOpen = openModule === index;
               return (
-                <div key={module.title} className={isOpen ? 'bg-brand-light/60' : 'bg-white'}>
+                <div key={module.title} className="bg-brand-light">
                   <h3>
                     <button
                       type="button"
                       onClick={() => setOpenModule(isOpen ? null : index)}
                       aria-expanded={isOpen}
                       aria-controls={`module-${index}`}
-                      className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-brand-light/80"
+                      className="group flex min-h-[4.5rem] w-full items-center gap-5 px-5 py-4 text-left sm:px-7"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-dark font-heading text-xs font-bold text-brand-accent"
-                      >
-                        {String(index + 1).padStart(2, '0')}
+                      <span className="w-14 shrink-0 text-[0.9375rem] font-semibold text-brand-muted">
+                        Part {index + 1}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-heading text-[0.95rem] font-bold text-brand-dark">
+                        <span className="block text-lg font-bold leading-snug tracking-tight">
                           {module.title}
                         </span>
-                        <span className="mt-0.5 block text-xs text-brand-muted">
+                        <span className="mt-0.5 block text-[0.9375rem] text-brand-muted">
                           {module.lessons} {module.lessons === 1 ? 'session' : 'sessions'}
                         </span>
                       </span>
-                      <ChevronDown
-                        size={18}
+                      <span
                         aria-hidden="true"
-                        className={`shrink-0 text-brand-muted transition-transform duration-300 ${
-                          isOpen ? 'rotate-180' : ''
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pill transition-colors duration-200 ${
+                          isOpen
+                            ? 'bg-brand-accent text-brand-dark'
+                            : 'bg-white text-brand-dark group-hover:bg-brand-dark group-hover:text-white'
                         }`}
-                      />
+                      >
+                        <Plus
+                          size={18}
+                          className={`transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                        />
+                      </span>
                     </button>
                   </h3>
                   <div
                     id={`module-${index}`}
-                    className={`grid transition-all duration-300 ease-out ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                       isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-5 pb-4 pl-[4.25rem] text-sm leading-relaxed text-brand-muted">
+                      <p className="max-w-[62ch] px-5 pb-6 leading-relaxed text-brand-dark sm:pl-[6.75rem] sm:pr-7">
                         {module.summary ??
                           'A detailed session breakdown for this part is in the course brochure.'}
                       </p>
@@ -204,47 +182,28 @@ export default function CourseDetailTabs({ course }: { course: Course }) {
         </div>
       )}
 
-      {/* Delivery & assessment */}
       {tab === 'delivery' && (
-        <div id="panel-delivery" role="tabpanel" aria-labelledby="tab-delivery" className="pt-8">
+        <div id="panel-delivery" role="tabpanel" aria-labelledby="tab-delivery" className="pt-12">
           {course.delivery && course.delivery.length > 0 && (
             <>
-              <h2 className="font-heading text-xl font-bold text-brand-dark">
-                How it is delivered
-              </h2>
+              <h2 className="t-h3">How it is delivered</h2>
               <Bullets items={course.delivery} />
             </>
           )}
 
           {course.assessment && course.assessment.length > 0 && (
-            <div className="mt-10">
-              <h3 className="font-heading text-lg font-bold text-brand-dark">
-                Assessment &amp; certification
-              </h3>
-              <ul className="mt-4 divide-y divide-brand-dark/[0.07] overflow-hidden rounded-xl border border-brand-dark/[0.07]">
-                {course.assessment.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 bg-white px-5 py-4 text-sm leading-relaxed text-brand-dark/80"
-                  >
-                    <ClipboardCheck
-                      size={17}
-                      className="mt-0.5 shrink-0 text-brand-accentDark"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-14">
+              <h3 className="t-h3">Assessment &amp; certification</h3>
+              <Bullets items={course.assessment} columns={false} />
             </div>
           )}
 
-          <div className="mt-10 rounded-xl bg-brand-light p-6">
-            <h3 className="font-heading text-base font-bold text-brand-dark">Your trainers</h3>
-            <p className="mt-1 text-sm font-medium text-brand-accentDark">
-              {course.instructor.title}
+          <div className="mt-14 bg-brand-light p-7 sm:p-8">
+            <h3 className="font-bold">Your trainers</h3>
+            <p className="mt-1 font-semibold text-brand-tealInk">{course.instructor.title}</p>
+            <p className="mt-3 max-w-[62ch] leading-relaxed text-brand-dark">
+              {course.instructor.bio}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-brand-muted">{course.instructor.bio}</p>
           </div>
         </div>
       )}

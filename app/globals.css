@@ -2,300 +2,292 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   AALAG — one typeface (Archivo) doing all the work through weight and width,
+   a white ground, logo-navy ink, and flat fields of colour. No gradients,
+   glows, glass, hairline dividers or shadows on things at rest.
+--------------------------------------------------------------------------- */
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: #13212d #eef2f4;
   }
 
   body {
     @apply bg-white font-sans text-brand-dark antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    caret-color: #16707c;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 1.125rem;
+    }
   }
 
   /* Anchor targets sit below the sticky navbar. */
   section[id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 72px;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-heading tracking-tight;
+    @apply font-heading;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    @apply bg-brand-accent/30;
+    background: #5cc8d4;
+    color: #13212d;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-accent ring-offset-2;
+    outline: 3px solid #16707c;
+    outline-offset: 3px;
+  }
+
+  /* The ring takes the colour that reads on each field. */
+  .bg-brand-dark :focus-visible,
+  footer :focus-visible {
+    outline-color: #5cc8d4;
+  }
+
+  .bg-brand-accent :focus-visible {
+    outline-color: #13212d;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Figures that line up (counters, session counts, phone numbers) use tabular numerals. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #eef2f4;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #13212d;
+    border: 3px solid #eef2f4;
+    border-radius: 9999px;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-10;
   }
 
-  /* Consistent vertical rhythm: 48px mobile, 80px desktop. */
+  /* Sections sit far apart (taste: 120-240px on desktop); space inside them is tighter. */
   .section-pad {
-    @apply py-12 md:py-20;
+    @apply py-24 lg:py-40;
   }
+
+  /* ---- Type scale: five sizes, no more. ------------------------------------ */
+
+  /* Section headings. */
+  .t-h2 {
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  /* Card and sub-section titles. */
+  .t-h3 {
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  /* A sentence set large. Stays a paragraph: 36px or less on desktop, 24px on a phone. */
+  .t-statement {
+    font-size: clamp(1.375rem, 2.1vw, 2rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .t-small {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  /* Archivo's width axis: figures and the wordmark open up; text stays at normal width. */
+  .w-wide {
+    font-variation-settings: 'wdth' 118;
+  }
+
+  .w-extra {
+    font-variation-settings: 'wdth' 125;
+  }
+
+  /* ---- Controls. Round means pressable. --------------------------------------- */
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold
-      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-pill font-semibold
+      transition-[background-color,color,transform] duration-200 active:scale-[0.97]
+      disabled:cursor-not-allowed disabled:opacity-50;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
   }
 
+  /* The one primary action: teal fill, the accent's only job besides the live state. */
   .btn-primary {
-    @apply btn relative overflow-hidden bg-gradient-to-r from-brand-accent to-[#7FD8E2] px-6 py-3
-      text-brand-dark shadow-sm transition-all duration-300 hover:shadow-[0_8px_28px_-6px_rgba(92,200,212,0.6)]
-      active:scale-[0.98];
+    @apply btn bg-brand-accent text-brand-dark hover:bg-brand-dark hover:text-white;
   }
 
-  /* Light sweep across the button on hover. */
-  .btn-primary::after {
-    content: '';
-    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent
-      transition-transform duration-700;
+  /* Secondary action on a light ground: a tone step, not an outline. */
+  .btn-quiet {
+    @apply btn bg-brand-light text-brand-dark hover:bg-brand-dark hover:text-white;
   }
 
-  .btn-primary:hover::after {
-    @apply translate-x-full;
+  /* Actions sitting on a navy field. */
+  .btn-on-dark {
+    @apply btn bg-white text-brand-dark hover:bg-brand-accent;
   }
 
-  .btn-dark {
-    @apply btn bg-brand-dark px-6 py-3 text-white hover:bg-brand-dark/90 active:scale-[0.98];
+  .btn-on-dark-quiet {
+    @apply btn bg-white/10 text-white hover:bg-white hover:text-brand-dark;
+  }
+
+  /* Kept for components that still use the old names. */
+  .btn-ghost {
+    @apply btn-quiet;
   }
 
   .btn-outline {
-    @apply btn border border-white/25 bg-white/5 px-6 py-3 text-white backdrop-blur-sm
-      hover:border-white/50 hover:bg-white/10 active:scale-[0.98];
+    @apply btn-on-dark-quiet;
   }
 
-  .btn-ghost {
-    @apply btn border border-brand-dark/15 px-6 py-3 text-brand-dark hover:border-brand-dark/30
-      hover:bg-brand-light active:scale-[0.98];
+  .btn-dark {
+    @apply btn bg-brand-dark text-white hover:bg-brand-accent hover:text-brand-dark;
   }
 
-  .card {
-    @apply rounded-xl border border-brand-dark/5 bg-white shadow-card;
+  /* Inline text link: teal that reads on white (5.3:1), underlined. */
+  .link {
+    @apply font-semibold text-brand-tealInk underline decoration-brand-accent
+      transition-colors hover:text-brand-dark hover:decoration-brand-dark;
   }
 
-  .tag {
-    @apply inline-flex items-center gap-1.5 rounded-md bg-brand-light px-2.5 py-1 text-xs
-      font-medium text-brand-muted;
+  .link-on-dark {
+    @apply font-semibold text-white underline decoration-brand-accent
+      transition-colors hover:text-brand-accent;
   }
 
-  /* Nav link with an underline that grows in on hover. */
-  .nav-link {
-    @apply relative rounded-md px-3.5 py-2 text-sm font-medium text-brand-muted transition-colors
-      hover:text-brand-dark;
-  }
-
-  .nav-link::after {
-    content: '';
-    @apply absolute bottom-1 left-3.5 right-3.5 h-px origin-left scale-x-0 bg-brand-accent
-      transition-transform duration-300;
-  }
-
-  .nav-link:hover::after {
-    @apply scale-x-100;
-  }
-
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.16em] text-brand-accentDark;
+  /* A plain list marker: a small filled square in the section's ink. */
+  .dot {
+    @apply mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-current;
   }
 }
 
-@layer utilities {
-  /* Dark hero / footer mesh: layered radial gradients, no imagery. */
-  .bg-brand-mesh {
-    background-color: #1c2b3a;
-    background-image:
-      radial-gradient(900px 500px at 12% -10%, rgba(92, 200, 212, 0.28), transparent 60%),
-      radial-gradient(700px 420px at 88% 8%, rgba(74, 168, 184, 0.22), transparent 62%),
-      radial-gradient(600px 600px at 50% 120%, rgba(92, 200, 212, 0.14), transparent 65%);
-  }
+/* ---------------------------------------------------------------------------
+   Scroll reveal. Content is visible by default; only when the page knows its
+   script is running (html.js, set inline in the head) do elements start low
+   and faded. If the script never runs, nothing is ever hidden.
+--------------------------------------------------------------------------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
 
-  .bg-grid-faint {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+/* ---------------------------------------------------------------------------
+   Curriculum figure: each session square lands in order when a programme is
+   chosen. Pure CSS, so it plays even if the page's script fails; the
+   reduced-motion block below collapses it to an instant change.
+--------------------------------------------------------------------------- */
+.session-cell {
+  animation: cell-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left center;
+}
 
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  /* Scroll reveal: hidden until the observer adds .is-visible. */
-  .reveal {
+@keyframes cell-in {
+  from {
     opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
+    transform: scale(0.2);
   }
 }
 
 /* ---------------------------------------------------------------------------
    Hero headline.
 
-   The three lines are set to never wrap, so the font size has to guarantee the
-   longest of them ("Build Your Future.", 18 characters) fits the column at
-   every width. The clamp below is tuned against measured text widths rather
-   than estimated, and the lg value accounts for the hero being a two-column
-   grid, where the text column is roughly half the container.
+   The client pinned it to three lines that never wrap, so the size must
+   guarantee the longest line ("Build Your Future.") fits the full grid at
+   every width. Tuned against measured text widths, capped at 6rem.
 --------------------------------------------------------------------------- */
 .hero-title {
-  font-size: clamp(1.75rem, 8.2vw, 2.6rem);
+  /* The longest line measures 8.18em in Archivo 800; dividing by 8.6 leaves ~5% spare. */
+  font-size: calc((100vw - 40px) / 8.6);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 @media (min-width: 640px) {
   .hero-title {
-    font-size: clamp(2.6rem, 8vw, 4rem);
+    font-size: calc((100vw - 64px) / 8.6);
+  }
+}
+
+/* From lg the headline shares the grid: it gets 7 of 12 columns (40px gutters). */
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: calc(((min(100vw, 1320px) - 80px) * 0.5833 - 17px) / 8.6);
+  }
+}
+
+/* Footer tagline: pinned to one line. It measures 20.0em in Archivo 800 at width 118,
+   so it is sized against the container's content width, divided by 21 for spare. */
+.tagline-fit {
+  font-size: calc((100vw - 40px) / 21);
+}
+
+@media (min-width: 640px) {
+  .tagline-fit {
+    font-size: calc((100vw - 64px) / 21);
   }
 }
 
 @media (min-width: 1024px) {
-  .hero-title {
-    font-size: clamp(2.9rem, 4.4vw, 3.9rem);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Atmosphere: slow-drifting colour blobs and a fine grain overlay.
-
-   Both are decorative and sit behind content at low opacity. The blobs are
-   blurred and GPU-composited, and everything stops under reduced-motion.
---------------------------------------------------------------------------- */
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  will-change: transform;
-  opacity: 0.5;
-}
-
-.blob-a {
-  animation: drift-a 24s ease-in-out infinite alternate;
-}
-
-.blob-b {
-  animation: drift-b 30s ease-in-out infinite alternate;
-}
-
-.blob-c {
-  animation: drift-c 27s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(8%, -10%, 0) scale(1.18); }
-}
-
-@keyframes drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.1); }
-  to   { transform: translate3d(-10%, 8%, 0) scale(0.92); }
-}
-
-@keyframes drift-c {
-  from { transform: translate3d(0, 0, 0) scale(0.95); }
-  to   { transform: translate3d(6%, 10%, 0) scale(1.12); }
-}
-
-/* Fine film grain — kills the flatness of large gradient areas. */
-.grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.26'/%3E%3C/svg%3E");
-}
-
-/* Topic ticker: one continuous strip of real course topics. */
-.ticker {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  gap: 0.75rem;
-  animation: ticker-drift 46s linear infinite;
-}
-
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-@keyframes ticker-drift {
-  from { transform: translateX(0); }
-  to   { transform: translateX(calc(-50% - 0.375rem)); }
-}
-
-/* Spotlight that follows the cursor across a card. */
-.spotlight {
-  position: relative;
-}
-
-.spotlight::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  pointer-events: none;
-  background: radial-gradient(
-    240px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(92, 200, 212, 0.16),
-    transparent 70%
-  );
-}
-
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blob-a,
-  .blob-b,
-  .blob-c,
-  .ticker-track {
-    animation: none;
+  .tagline-fit {
+    font-size: calc((min(100vw, 1320px) - 80px) / 21);
   }
 }
 
 /* ---------------------------------------------------------------------------
    Pointer: a small dot that tracks closely plus a ring that trails behind it and
-   expands over interactive elements. Positions are set per frame in Cursor.tsx;
-   only the size/colour changes transition here.
-
-   The native cursor is deliberately left visible underneath — this is an accent,
-   not a replacement, so nothing is lost if the script fails.
+   expands over interactive elements. Positions are set per frame in Cursor.tsx.
+   The native cursor stays visible underneath — this is an accent, not a
+   replacement, so nothing is lost if the script fails.
 --------------------------------------------------------------------------- */
 .cur-dot,
 .cur-ring {
@@ -314,14 +306,14 @@
   width: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
-  background: #5cc8d4;
+  background: #16707c;
 }
 
 .cur-ring {
   width: 38px;
   height: 38px;
   margin: -19px 0 0 -19px;
-  border: 1px solid rgba(92, 200, 212, 0.5);
+  border: 1.5px solid rgba(22, 112, 124, 0.45);
   transition:
     width 300ms cubic-bezier(0.16, 1, 0.3, 1),
     height 300ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -336,28 +328,19 @@ body.cursor-on .cur-ring {
   opacity: 1;
 }
 
-/* Over links, buttons and fields: the ring opens up and the dot gets out of the way. */
 body.cur-hot .cur-ring {
   width: 64px;
   height: 64px;
   margin: -32px 0 0 -32px;
-  background: rgba(92, 200, 212, 0.14);
-  border-color: rgba(74, 168, 184, 0.8);
+  background: rgba(92, 200, 212, 0.2);
+  border-color: rgba(22, 112, 124, 0.7);
 }
 
 body.cur-hot .cur-dot {
   opacity: 0;
 }
 
-/* Touch devices and reduced-motion users keep the plain native cursor. */
 @media (hover: none), (pointer: coarse) {
-  .cur-dot,
-  .cur-ring {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .cur-dot,
   .cur-ring {
     display: none;
@@ -368,22 +351,18 @@ body.cur-hot .cur-dot {
    Course carousel geometry.
 
    Card widths live in CSS so the first paint is correct at every breakpoint.
-   Every divisor here is a literal number, never a var(): `calc(... / var(--x))`
-   is rejected outright by some browsers, which invalidates the whole
-   declaration — the carousel then updates its state but never visibly moves.
-
-   --peek leaves a sliver of the next card showing, which is what gives the
-   carousel its "cards sliding past" feel. The track's translation is measured
-   and applied in JavaScript (see CourseCarousel.tsx).
+   Every divisor is a literal number, never a var(): `calc(... / var(--x))` is
+   rejected outright by some browsers, which invalidates the whole declaration.
+   The track's translation is measured and applied in CourseCarousel.tsx.
 --------------------------------------------------------------------------- */
 .carousel {
-  --gap: 20px;
+  --gap: 16px;
   --peek: 44px;
 }
 
 @media (min-width: 640px) {
   .carousel {
-    --gap: 24px;
+    --gap: 20px;
     --peek: 40px;
   }
 }
@@ -391,18 +370,17 @@ body.cur-hot .cur-dot {
 @media (min-width: 1024px) {
   .carousel {
     --gap: 24px;
-    --peek: 48px;
+    --peek: 64px;
   }
 }
 
 .carousel-track {
   display: flex;
   gap: var(--gap);
-  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-/* 1 card on mobile, 2 on tablet, 3 on desktop — each minus the peek. */
 .carousel-slide {
   flex: 0 0 auto;
   width: calc(100% - var(--peek));
@@ -420,64 +398,26 @@ body.cur-hot .cur-dot {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    transition: none;
-  }
-}
-
 /* ---------------------------------------------------------------------------
-   Testimonial marquee: one continuous, slow drift. The card list is rendered
-   twice and the track travels exactly -50%, so the loop is seamless.
+   Reduced motion: keep every piece of content, drop the travel.
 --------------------------------------------------------------------------- */
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 1.5rem;
-  animation: marquee-drift 52s linear infinite;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    /* Half the track is the duplicated set, plus one gap to land seamlessly. */
-    transform: translateX(calc(-50% - 0.75rem));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .marquee-track {
-    animation: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .cur-dot,
+  .cur-ring {
+    display: none;
+  }
+
+  .carousel-track {
     transition: none;
   }
 

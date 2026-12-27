@@ -1,14 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
-import SectionHeading from '@/components/SectionHeading';
+import { SITE } from '@/lib/site';
 
 /**
- * Answers reflect the client's brief (enrolment by WhatsApp, live + recorded sessions,
- * certificate on completion, learner support). Confirm fee and instalment wording with the
- * business before launch.
+ * Every answer traces to the client's content document or a programme brochure; the
+ * certificate answer is the client's own wording. No fees are stated anywhere on purpose.
  */
 const FAQS = [
   {
@@ -24,7 +23,7 @@ const FAQS = [
   {
     question: 'How long is each programme?',
     answer:
-      'Our published programmes run to 20 sessions across 8 parts, typically 30 to 40 hours of content delivered online over a few weeks. Duration can be set to suit depth, and we also schedule dedicated cohorts for teams.',
+      'Our published programmes run to 20 sessions across 8 parts: typically 30 to 40 hours of content, delivered online over a few weeks. Duration is set to suit depth.',
   },
   {
     question: 'Do I get a certificate after completing the course?',
@@ -34,7 +33,7 @@ const FAQS = [
   {
     question: 'Do I need prior experience to start?',
     answer:
-      'Not for our foundation programmes. MS Office and Excel assume no prior experience, and the HR Generalist programme starts from first principles. Power BI expects basic Excel such as formulas and pivot tables, but no coding.',
+      'MS Office and Excel need no prior experience, and the HR Generalist programme starts from first principles. Power BI expects basic Excel (formulas and pivot tables), but no coding.',
   },
   {
     question: 'What support do I get during the course?',
@@ -44,12 +43,12 @@ const FAQS = [
   {
     question: 'How will I be assessed?',
     answer:
-      'Through quizzes after each part, hands-on practical assignments, and a final capstone project or case study depending on the programme. Assessment is there to confirm the skill has landed, not to catch you out.',
+      'Through short quizzes after each part, practical assignments, and a final capstone project or case study, depending on the programme.',
   },
   {
     question: 'Can you train my team?',
     answer:
-      'Yes. We schedule dedicated cohorts for teams and can tailor depth and duration to your requirements. Get in touch with the team size and the skills you want covered and we will put together a plan.',
+      'Yes. Talk to us about scheduling a cohort for your team, or about enrolling in the next batch.',
   },
 ];
 
@@ -57,39 +56,51 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="section-pad bg-white">
-      <div className="container-page">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Frequently Asked Questions"
-          subtitle="Everything learners usually ask before enrolling. If your question is not here, message us on WhatsApp."
-        />
+    <section id="faq" aria-labelledby="faq-title" className="section-pad bg-brand-light">
+      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <h2 id="faq-title" className="t-h2 reveal">
+              Common Questions
+            </h2>
+            <p className="reveal mt-6 max-w-sm leading-relaxed text-brand-dark">
+              Not answered here?{' '}
+              <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="link">
+                Message us on WhatsApp
+              </a>
+              .
+            </p>
+          </div>
+        </div>
 
-        <div className="reveal mx-auto mt-12 max-w-3xl divide-y divide-brand-dark/[0.07] overflow-hidden rounded-xl border border-brand-dark/[0.07]">
+        <div className="reveal space-y-2 lg:col-span-8">
           {FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={faq.question} className={isOpen ? 'bg-brand-light/60' : 'bg-white'}>
+              <div key={faq.question} className="bg-white">
                 <h3>
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${index}`}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-brand-light/80 sm:px-6"
+                    className="group flex min-h-[4.5rem] w-full items-center justify-between gap-6 px-6 py-5 text-left sm:px-8"
                   >
-                    <span className="font-heading text-[0.95rem] font-bold text-brand-dark sm:text-base">
+                    <span className="text-lg font-bold leading-snug tracking-tight sm:text-xl">
                       {faq.question}
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-pill transition-colors duration-200 ${
                         isOpen
                           ? 'bg-brand-accent text-brand-dark'
-                          : 'bg-brand-light text-brand-muted'
+                          : 'bg-brand-light text-brand-dark group-hover:bg-brand-dark group-hover:text-white'
                       }`}
                     >
-                      {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                      <Plus
+                        size={18}
+                        className={`transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                      />
                     </span>
                   </button>
                 </h3>
@@ -97,12 +108,12 @@ export default function FAQ() {
                 {/* Grid-rows trick animates to the content's natural height. */}
                 <div
                   id={`faq-panel-${index}`}
-                  className={`grid transition-all duration-300 ease-out ${
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                     isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-brand-muted sm:px-6">
+                    <p className="max-w-[62ch] px-6 pb-7 leading-relaxed text-brand-dark sm:px-8">
                       {faq.answer}
                     </p>
                   </div>

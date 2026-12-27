@@ -143,7 +143,7 @@ export default function CourseCarousel({ courses }: { courses: Course[] }) {
       {/* Viewport */}
       <div
         ref={viewportRef}
-        className="overflow-hidden pb-2"
+        className="overflow-hidden"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
       >
@@ -163,8 +163,8 @@ export default function CourseCarousel({ courses }: { courses: Course[] }) {
       </div>
 
       {/* Controls */}
-      <div className="mt-7 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" role="group" aria-label="Course slides">
+      <div className="mt-8 flex items-center justify-between gap-4">
+        <div className="-ml-1 flex items-center" role="group" aria-label="Course slides">
           {Array.from({ length: maxIndex + 1 }).map((_, dot) => (
             <button
               key={dot}
@@ -172,12 +172,17 @@ export default function CourseCarousel({ courses }: { courses: Course[] }) {
               aria-current={dot === index ? 'true' : undefined}
               aria-label={`Go to slide ${dot + 1} of ${maxIndex + 1}`}
               onClick={() => goTo(dot)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                dot === index
-                  ? 'w-7 bg-brand-accentDark'
-                  : 'w-2 bg-brand-dark/20 hover:bg-brand-dark/40'
-              }`}
-            />
+              className="group flex h-11 items-center px-1"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2.5 rounded-pill transition-all duration-300 ${
+                  dot === index
+                    ? 'w-9 bg-brand-accent'
+                    : 'w-2.5 bg-brand-dark/25 group-hover:bg-brand-dark/60'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -187,7 +192,7 @@ export default function CourseCarousel({ courses }: { courses: Course[] }) {
             onClick={prev}
             disabled={maxIndex === 0}
             aria-label="Previous courses"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-dark/10 bg-white text-brand-dark transition-all hover:border-brand-accent hover:bg-brand-accent hover:text-brand-dark active:scale-95 disabled:opacity-40"
+            className="flex h-12 w-12 items-center justify-center rounded-pill bg-brand-dark text-white transition-[background-color,color,transform] hover:bg-brand-accent hover:text-brand-dark active:scale-95 disabled:opacity-40"
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
@@ -196,7 +201,7 @@ export default function CourseCarousel({ courses }: { courses: Course[] }) {
             onClick={next}
             disabled={maxIndex === 0}
             aria-label="Next courses"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-dark/10 bg-white text-brand-dark transition-all hover:border-brand-accent hover:bg-brand-accent hover:text-brand-dark active:scale-95 disabled:opacity-40"
+            className="flex h-12 w-12 items-center justify-center rounded-pill bg-brand-dark text-white transition-[background-color,color,transform] hover:bg-brand-accent hover:text-brand-dark active:scale-95 disabled:opacity-40"
           >
             <ChevronRight size={20} aria-hidden="true" />
           </button>

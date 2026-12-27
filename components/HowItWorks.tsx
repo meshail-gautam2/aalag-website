@@ -1,10 +1,10 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 
-import Aurora from '@/components/Aurora';
-import SectionHeading from '@/components/SectionHeading';
 import { SITE } from '@/lib/site';
 
+/** The client's six steps, word for word. The order is the information, so it is an <ol>. */
 const STEPS = [
   { title: 'Explore', body: 'Browse our courses and identify the skill you want to develop.' },
   {
@@ -25,64 +25,63 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="section-pad bg-brand-light">
-      <div className="container-page">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="Six steps from curious to capable"
-          subtitle="A clear path from the course you are considering to the skills you can use at work."
-        />
+    <section id="how-it-works" aria-labelledby="how-title">
+      <div className="section-pad bg-brand-light">
+        <div className="container-page">
+          <h2 id="how-title" className="t-h2 reveal">
+            How It Works
+          </h2>
 
-        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <li
-              key={step.title}
-              className="reveal card relative flex flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+          {/* A segmented track: each step owns a filled block, read left to right. */}
+          <ol className="mt-16 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 xl:grid-cols-6">
+            {STEPS.map((step, index) => (
+              <li
+                key={step.title}
+                className="reveal"
+                style={{ '--d': `${index * 80}ms` } as CSSProperties}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-2 ${index === STEPS.length - 1 ? 'bg-brand-accent' : 'bg-brand-dark'}`}
+                />
+                <h3 className="w-wide mt-6 text-[1.75rem] font-extrabold leading-none tracking-[-0.03em]">
+                  <span className="sr-only">Step {index + 1}: </span>
+                  {step.title}
+                </h3>
+                <p className="mt-4 leading-relaxed text-brand-dark">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      {/* The client's call-to-action block, as a full teal field. */}
+      <div className="bg-brand-accent">
+        <div className="container-page grid gap-10 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
+          <div className="lg:col-span-8">
+            <h2 className="t-h2 reveal text-brand-dark">Ready to Start Learning?</h2>
+            <p className="t-statement reveal mt-6 max-w-2xl text-brand-dark">
+              Take the next step toward developing your skills. Choose a course. Start learning.
+              Keep growing.
+            </p>
+          </div>
+          <div className="reveal flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn w-full bg-brand-dark text-white hover:bg-white hover:text-brand-dark"
             >
-              <span
-                aria-hidden="true"
-                className="font-heading text-4xl font-extrabold leading-none text-brand-accent/25"
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 font-heading text-lg font-bold text-brand-dark">
-                Step {index + 1} — {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-brand-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="reveal grain relative isolate mt-12 overflow-hidden rounded-2xl bg-brand-dark p-8 sm:p-10">
-          <Aurora variant="soft" />
-          <div className="relative grid items-center gap-6 lg:grid-cols-[1.4fr_1fr]">
-            <div>
-              <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
-                Ready to Start Learning?
-              </h3>
-              <p className="mt-2 text-base text-white/70">
-                Take the next step toward developing your skills.
-              </p>
-              <p className="mt-1 font-heading text-base font-bold text-brand-accent">
-                Choose a course. Start learning. Keep growing.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
-                href={SITE.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary w-full"
-              >
-                <MessageCircle size={17} aria-hidden="true" />
-                Enquire Now
-              </a>
-              <Link href="/#courses" className="btn-outline w-full">
-                Explore Courses
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
+              <MessageCircle size={18} aria-hidden="true" />
+              Enquire Now
+            </a>
+            <Link
+              href="/#courses"
+              className="btn w-full bg-white/50 text-brand-dark hover:bg-white"
+            >
+              Explore Courses
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

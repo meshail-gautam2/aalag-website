@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Quote, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 import SectionHeading from '@/components/SectionHeading';
 
@@ -66,44 +66,39 @@ const TESTIMONIALS = [
   },
 ];
 
-function TestimonialCard({ item }: { item: (typeof TESTIMONIALS)[number] }) {
+function Review({ item }: { item: (typeof TESTIMONIALS)[number] }) {
   return (
-    <figure className="card flex w-[300px] shrink-0 flex-col p-6 sm:w-[380px]">
-      <div className="flex items-center justify-between">
-        <div className="flex gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
-          {Array.from({ length: 5 }).map((_, star) => (
-            <Star
-              key={star}
-              size={15}
-              aria-hidden="true"
-              className={
-                star < item.rating
-                  ? 'fill-brand-accent text-brand-accent'
-                  : 'fill-brand-dark/10 text-brand-dark/10'
-              }
-            />
-          ))}
-        </div>
-        <Quote size={22} className="text-brand-accent/35" aria-hidden="true" />
+    <figure className="reveal mb-14 break-inside-avoid">
+      <div className="flex gap-1" role="img" aria-label={`Rated ${item.rating} out of 5`}>
+        {Array.from({ length: 5 }).map((_, star) => (
+          <Star
+            key={star}
+            size={16}
+            aria-hidden="true"
+            className={
+              star < item.rating
+                ? 'fill-brand-dark text-brand-dark'
+                : 'fill-brand-dark/15 text-brand-dark/15'
+            }
+          />
+        ))}
       </div>
 
-      <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-brand-dark/80">
-        {item.quote}
+      <blockquote className="mt-5 leading-relaxed text-brand-dark">
+        <p>{item.quote}</p>
       </blockquote>
 
-      <figcaption className="mt-5 flex items-center gap-3 border-t border-brand-dark/5 pt-4">
+      <figcaption className="mt-6 flex items-center gap-3.5">
         <Image
           src={item.photo}
           alt=""
-          width={80}
-          height={80}
-          className="h-11 w-11 shrink-0 rounded-full object-cover"
+          width={96}
+          height={96}
+          className="h-12 w-12 shrink-0 rounded-full object-cover"
         />
         <span className="min-w-0">
-          <span className="block truncate font-heading text-sm font-bold text-brand-dark">
-            {item.name}
-          </span>
-          <span className="block truncate text-xs text-brand-muted">
+          <span className="block font-bold">{item.name}</span>
+          <span className="block text-[0.9375rem] leading-snug text-brand-muted">
             {item.role} · {item.course}
           </span>
         </span>
@@ -114,28 +109,19 @@ function TestimonialCard({ item }: { item: (typeof TESTIMONIALS)[number] }) {
 
 export default function Testimonials() {
   return (
-    <section id="reviews" className="section-pad bg-white">
+    <section id="reviews" aria-labelledby="reviews-title" className="section-pad bg-white">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Student Reviews"
-          title="What Our Learners Say"
-          subtitle="Reviews from learners across our HR, Power BI, Data and MS Office programmes. Hover to pause and read at your own pace."
+          id="reviews-title"
+          title="Learner Reviews"
+          intro="From learners on our HR, Power BI, Data Analyst and MS Office programmes."
         />
-      </div>
 
-      <div className="marquee mt-12">
-        {/* No padding on the track: translateX(-50%) is measured against its own width, so
-            any extra padding would break the seamless loop. */}
-        <div className="marquee-track">
+        {/* All six reviews, read at the visitor's own pace: no auto-scrolling. */}
+        <div className="mt-16 gap-x-14 md:columns-2 lg:mt-20 lg:columns-3">
           {TESTIMONIALS.map((item) => (
-            <TestimonialCard key={item.name} item={item} />
+            <Review key={item.name} item={item} />
           ))}
-          {/* Duplicate set makes the loop seamless; hidden from assistive tech. */}
-          <div className="flex gap-6" aria-hidden="true">
-            {TESTIMONIALS.map((item) => (
-              <TestimonialCard key={`${item.name}-duplicate`} item={item} />
-            ))}
-          </div>
         </div>
       </div>
     </section>

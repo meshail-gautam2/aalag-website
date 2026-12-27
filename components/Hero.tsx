@@ -1,13 +1,12 @@
-'use client';
-
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 
-import Aurora from '@/components/Aurora';
-import HeroStats from '@/components/HeroStats';
+import CurriculumFigure from '@/components/CurriculumFigure';
+import { courses } from '@/lib/courses';
 import { SITE } from '@/lib/site';
 
+/** "What You Get", word for word from the client's content document. */
 const WHAT_YOU_GET = [
   'Industry-relevant training',
   'Expert-led learning',
@@ -19,145 +18,79 @@ const WHAT_YOU_GET = [
   'Career-focused guidance',
 ];
 
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+
 export default function Hero() {
-  const reduced = useReducedMotion();
-
-  // Entrance: one stagger down the left column, panel follows.
-  const rise = {
-    hidden: { opacity: 0, y: reduced ? 0 : 22 },
-    show: { opacity: 1, y: 0 },
-  };
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
-  };
-  const ease = [0.16, 1, 0.3, 1] as const;
-
   return (
-    <section id="home" className="bg-brand-mesh grain relative isolate overflow-hidden">
-      {/*
-        motion renders its `initial` state into the server HTML as inline
-        `opacity:0`, so without JavaScript the entire hero would stay invisible.
-        This restores it for no-JS and hydration-failure cases — the headline and
-        CTAs are the most important content on the page and must never depend on
-        a script to be readable.
-      */}
-      <noscript>
-        <style>{`#home [style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
-      </noscript>
-      <Aurora />
-      <div aria-hidden="true" className="bg-grid-faint absolute inset-0 opacity-50" />
-
-      <div className="container-page relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:py-32">
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.span
-            variants={rise}
-            transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-full border border-brand-accent/30 bg-brand-accent/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent"
-          >
-            <Sparkles size={14} aria-hidden="true" />
-            {SITE.motto}
-          </motion.span>
-
-          <motion.h1
-            variants={rise}
-            transition={{ duration: 0.8, ease }}
-            className="hero-title mt-6 font-extrabold leading-[1.06] tracking-tight text-white"
-          >
-            {/* Each line is its own block and never wraps — the fluid size in
-                .hero-title is tuned so the longest line always fits. */}
+    <section id="home" aria-labelledby="home-title">
+      <div className="container-page grid gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-24">
+        <div className="lg:col-span-7">
+          {/* Pinned by the client: three lines that never wrap. */}
+          <h1 id="home-title" className="hero-title reveal text-brand-dark">
             <span className="block whitespace-nowrap">Build Skills.</span>
             <span className="block whitespace-nowrap">Build Confidence.</span>
-            <span className="block whitespace-nowrap bg-gradient-to-r from-brand-accent via-[#8BE0E8] to-brand-accent bg-clip-text text-transparent">
-              Build Your Future.
-            </span>
-          </motion.h1>
+            <span className="block whitespace-nowrap">Build Your Future.</span>
+          </h1>
 
-          <motion.p
-            variants={rise}
-            transition={{ duration: 0.7, ease }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+          <p
+            className="reveal mt-8 max-w-[36rem] text-lg leading-relaxed text-brand-dark sm:text-xl"
+            style={delay(80)}
           >
             Learn practical, career-focused skills through flexible online training designed for
             students, working professionals, job seekers and career aspirants.
-          </motion.p>
-
-          <motion.p
-            variants={rise}
-            transition={{ duration: 0.7, ease }}
-            className="mt-4 font-heading text-sm font-bold text-brand-accent sm:text-base"
-          >
+          </p>
+          <p className="reveal mt-3 max-w-[36rem] text-brand-muted" style={delay(140)}>
             Learn from anywhere. Learn at your pace. Grow with confidence.
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={rise}
-            transition={{ duration: 0.7, ease }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
-            <Link href="/#courses" className="btn-primary group !px-7 !py-3.5">
-              Explore Courses
-              <ArrowRight
-                size={17}
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
+          <div className="reveal mt-9 flex flex-col gap-3 sm:flex-row" style={delay(200)}>
             <a
               href={SITE.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline !px-7 !py-3.5"
+              className="btn-primary"
             >
-              <MessageCircle size={17} aria-hidden="true" />
-              Contact Us
+              <MessageCircle size={18} aria-hidden="true" />
+              Enquire on WhatsApp
             </a>
-          </motion.div>
-
-          <motion.div variants={rise} transition={{ duration: 0.7, ease }} className="mt-12">
-            <HeroStats />
-          </motion.div>
-        </motion.div>
-
-        {/* "What You Get" panel */}
-        <motion.div
-          initial={{ opacity: 0, y: reduced ? 0 : 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.25 }}
-          className="lg:pl-4"
-        >
-          <div className="relative rounded-2xl border border-white/10 bg-white/[0.05] p-6 shadow-2xl backdrop-blur-md sm:p-8">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-brand-accent/60 to-transparent"
-            />
-
-            <p className="eyebrow text-brand-accent">What You Get</p>
-            <h2 className="mt-3 font-heading text-xl font-bold text-white">Why choose AALAG?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">
-              Training built to be easy to understand, practical and career-focused, with
-              real-world examples and hands-on learning.
-            </p>
-
-            <ul className="mt-6 grid gap-x-5 gap-y-3 sm:grid-cols-2">
-              {WHAT_YOU_GET.map((item, index) => (
-                <motion.li
-                  key={item}
-                  initial={{ opacity: 0, x: reduced ? 0 : -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, ease, delay: 0.5 + index * 0.06 }}
-                  className="flex items-start gap-2 text-sm text-white/80"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
-                  />
-                  {item}
-                </motion.li>
-              ))}
-            </ul>
+            <Link href="/#courses" className="btn-quiet">
+              Explore Courses
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-        </motion.div>
+        </div>
+
+        <div className="reveal lg:col-span-5 lg:pt-2" style={delay(160)}>
+          <CurriculumFigure courses={courses} />
+        </div>
+      </div>
+
+      {/* What You Get: a full navy field, the client's eight promises set as a list. */}
+      <div className="bg-brand-dark text-white">
+        <div className="container-page grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
+          <div className="lg:col-span-4">
+            <h2 className="t-h2 reveal">What You Get</h2>
+            <p className="reveal mt-5 max-w-sm leading-relaxed text-white/80">
+              Training programs designed to be easy to understand, practical and career-focused,
+              with real-world examples and hands-on learning.
+            </p>
+          </div>
+          <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-8 lg:pt-2">
+            {WHAT_YOU_GET.map((item, index) => (
+              <li
+                key={item}
+                className="reveal flex gap-4 text-xl font-semibold leading-snug tracking-tight sm:text-[1.375rem]"
+                style={delay(index * 60)}
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.45em] h-2.5 w-2.5 shrink-0 bg-brand-accent"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
