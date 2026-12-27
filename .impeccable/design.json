@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T18:47:58+00:00",
+  "title": "Design System: AALAG",
+  "extensions": {
+    "colorMeta": {
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "tonalRamp": [
+          "#070d12",
+          "#0d171f",
+          "#13212d",
+          "#24394a",
+          "#3a5266",
+          "#5d7486",
+          "#9aaab7",
+          "#dfe6eb"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "tonalRamp": [
+          "#1c2329",
+          "#2c353d",
+          "#3a454f",
+          "#475561",
+          "#66737e",
+          "#8d98a1",
+          "#b9c1c7",
+          "#e3e7ea"
+        ]
+      },
+      "logo-teal": {
+        "role": "primary",
+        "displayName": "Logo Teal",
+        "tonalRamp": [
+          "#0b3a40",
+          "#105660",
+          "#16707c",
+          "#22939f",
+          "#3cb3bf",
+          "#5cc8d4",
+          "#9adfe6",
+          "#d9f4f7"
+        ]
+      },
+      "teal-ink": {
+        "role": "primary",
+        "displayName": "Teal Ink",
+        "tonalRamp": [
+          "#0a3338",
+          "#0f4a52",
+          "#13606a",
+          "#16707c",
+          "#2a8d99",
+          "#55aab4",
+          "#97cdd3",
+          "#dceff1"
+        ]
+      },
+      "tone-step": {
+        "role": "neutral",
+        "displayName": "Tone Step",
+        "tonalRamp": [
+          "#2b3338",
+          "#4a555c",
+          "#6d7a82",
+          "#95a1a8",
+          "#bcc6cb",
+          "#d9e0e3",
+          "#eef2f4",
+          "#f8fafb"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "tonalRamp": [
+          "#2e3438",
+          "#4d575c",
+          "#717d83",
+          "#99a4a9",
+          "#c0c8cc",
+          "#e0e6e8",
+          "#f6f8f9",
+          "#fbfcfc"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#616161",
+          "#858585",
+          "#a8a8a8",
+          "#cccccc",
+          "#ececec",
+          "#ffffff"
+        ]
+      },
+      "programme-hr-field": {
+        "role": "secondary",
+        "displayName": "Mastering HR field"
+      },
+      "programme-hr-ink": {
+        "role": "secondary",
+        "displayName": "Mastering HR ink"
+      },
+      "programme-powerbi-field": {
+        "role": "secondary",
+        "displayName": "Power BI field",
+        "tonalRamp": [
+          "#4a3210",
+          "#6e4b18",
+          "#94661f",
+          "#bb8430",
+          "#e3a648",
+          "#ecc07a",
+          "#f4d9ab",
+          "#fbf0dc"
+        ]
+      },
+      "programme-powerbi-ink": {
+        "role": "secondary",
+        "displayName": "Power BI ink"
+      },
+      "programme-excel-field": {
+        "role": "secondary",
+        "displayName": "Excel field",
+        "tonalRamp": [
+          "#0f3527",
+          "#185038",
+          "#226c4c",
+          "#2e8e64",
+          "#43b183",
+          "#74c8a3",
+          "#a9dec5",
+          "#dff3e9"
+        ]
+      },
+      "programme-excel-ink": {
+        "role": "secondary",
+        "displayName": "Excel ink"
+      },
+      "programme-office-field": {
+        "role": "secondary",
+        "displayName": "MS Office field",
+        "tonalRamp": [
+          "#142a57",
+          "#1e3e80",
+          "#2a55aa",
+          "#3f71d4",
+          "#5b8def",
+          "#88adf3",
+          "#b8cff8",
+          "#e5eefd"
+        ]
+      },
+      "programme-office-ink": {
+        "role": "secondary",
+        "displayName": "MS Office ink"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only: three pinned, non-wrapping lines sized from the grid."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "h1 on course and privacy pages."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every section heading."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Counts, hours, sessions, parts; wide width and tabular numerals."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "One sentence set large beside a heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, panel and sub-section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; 1.0625rem on phones, 1.125rem from 1024px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, field labels, captions, programme category."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-reveal",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Scroll reveals (700ms, 24px rise), session-square draw-in (520ms), cursor ring growth (300ms)."
+      },
+      {
+        "name": "ease-carousel",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Course carousel track slide, 700ms."
+      },
+      {
+        "name": "duration-control",
+        "value": "200ms",
+        "purpose": "Fill and colour changes on buttons, chips and tabs; press scale 0.97."
+      },
+      {
+        "name": "duration-reveal",
+        "value": "700ms",
+        "purpose": "Entrance reveals, gated on html.js, staggered 60-80ms per item."
+      },
+      {
+        "name": "stagger-session",
+        "value": "28ms",
+        "purpose": "Delay between session squares drawing in the curriculum figure."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focus": {
+      "default": "3px solid #16707C, offset 3px",
+      "onNavy": "#5CC8D4",
+      "onTeal": "#13212D"
+    },
+    "pinned": [
+      "Header lockup: AALAG large + \"All About Learn And Grow\" + \"An Online EdTech Training Platform\"",
+      "Hero headline: three non-wrapping lines",
+      "\"Empowering Skills • Enabling Growth\" on one line",
+      "Custom cursor (dot + trailing ring)",
+      "One distinct colour per course (accent field + accentTo ink)",
+      "Animated figures on course cards",
+      "Sticky section rail",
+      "Sliding course carousel",
+      "Reviews directly above the topic catalogue",
+      "WhatsApp as the primary action",
+      "All copy only from client material"
+    ],
+    "recordedDecisions": [
+      "Placeholder contact form kept at the owner's request (finish review); submit disabled with a notice."
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action: WhatsApp. Teal fill, inverts to navy on hover.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>Enquire on WhatsApp</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:9999px;font:600 1rem/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid #16707C;outline-offset:3px}.ds-btn-primary{background:#5CC8D4;color:#13212D}.ds-btn-primary:hover{background:#13212D;color:#fff}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on a light ground: a tone step, not an outline.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Explore Courses<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:9999px;font:600 1rem/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid #16707C;outline-offset:3px}.ds-btn-quiet{background:#EEF2F4;color:#13212D}.ds-btn-quiet:hover{background:#13212D;color:#fff}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Navy action on light or teal grounds; hovers to teal.",
+      "html": "<button class=\"ds-btn ds-btn-dark\">Send Message</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:9999px;font:600 1rem/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid #16707C;outline-offset:3px}.ds-btn-dark{background:#13212D;color:#fff}.ds-btn-dark:hover{background:#5CC8D4;color:#13212D}"
+    },
+    {
+      "name": "On-Dark Button",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Action sitting on a navy field.",
+      "html": "<div class=\"ds-navy\"><button class=\"ds-btn ds-btn-on-dark\">Enquire Now</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:9999px;font:600 1rem/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid #16707C;outline-offset:3px}.ds-navy{background:#13212D;padding:32px}.ds-btn-on-dark{background:#fff;color:#13212D}.ds-btn-on-dark:hover{background:#5CC8D4}.ds-navy .ds-btn:focus-visible{outline-color:#5CC8D4}"
+    },
+    {
+      "name": "Programme Switcher",
+      "kind": "chip",
+      "refersTo": "switch-chip",
+      "description": "Pill chips on the tone-step curriculum figure; selected is navy.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip is-on\" aria-pressed=\"true\">Mastering HR</button><button class=\"ds-chip\" aria-pressed=\"false\">Power BI</button><button class=\"ds-chip\" aria-pressed=\"false\">Microsoft Excel</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;background:#EEF2F4;padding:20px}.ds-chip{min-height:44px;padding:0 16px;border:0;border-radius:9999px;background:#fff;color:#13212D;font:600 .9375rem Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}.ds-chip:hover,.ds-chip.is-on{background:#13212D;color:#fff}.ds-chip:focus-visible{outline:3px solid #16707C;outline-offset:3px}"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "field-underline",
+      "description": "Square, underline-only text field; border turns teal-ink on focus.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input placeholder=\"Your full name\"></label>",
+      "css": ".ds-field{display:block;font:600 1rem Archivo,system-ui,sans-serif;color:#13212D;background:#EEF2F4;padding:28px}.ds-field input{display:block;width:100%;margin-top:4px;padding:12px 0;border:0;border-bottom:2px solid rgba(19,33,45,.2);border-radius:0;background:transparent;font:400 1.0625rem Archivo,system-ui,sans-serif;color:#13212D;outline:none;transition:border-color .2s}.ds-field input::placeholder{color:#475561}.ds-field input:focus{border-bottom-color:#16707C}"
+    },
+    {
+      "name": "Header Lockup",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Client-pinned lockup, plain links with teal hover underline, one WhatsApp pill. No shadow, blur or divider.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-lock\" href=\"#\"><span class=\"ds-mark\"></span><span><b>AALAG</b><em>All About Learn And Grow</em><small>An Online EdTech Training Platform</small></span></a><ul><li><a href=\"#\">About Us</a></li><li><a href=\"#\">Courses</a></li><li><a href=\"#\">Contact</a></li></ul><a class=\"ds-cta\" href=\"#\">Enquire Now</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 40px;background:#fff;font-family:Archivo,system-ui,sans-serif}.ds-lock{display:flex;align-items:center;gap:12px;text-decoration:none}.ds-mark{width:40px;height:40px;border-radius:50%;background:#13212D}.ds-lock b{display:block;font-size:1.45rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:#13212D;font-variation-settings:\"wdth\" 125}.ds-lock em{display:block;font-style:normal;font-size:.66rem;font-weight:700;color:#16707C;margin-top:4px}.ds-lock small{display:block;font-size:.58rem;font-weight:500;color:#475561}.ds-nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}.ds-nav ul a{font-size:.9375rem;font-weight:500;color:#13212D;text-decoration:none;text-underline-offset:.4em;text-decoration-thickness:2px;text-decoration-color:#5CC8D4}.ds-nav ul a:hover{text-decoration-line:underline}.ds-cta{min-height:44px;display:inline-flex;align-items:center;padding:8px 20px;border-radius:9999px;background:#5CC8D4;color:#13212D;font-weight:600;text-decoration:none}.ds-cta:hover{background:#13212D;color:#fff}"
+    },
+    {
+      "name": "Course Card with Programme Field",
+      "kind": "card",
+      "refersTo": "course-card",
+      "description": "Square white card; the programme hue field draws one column per part, one square per session in the programme ink; wide figures below.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-pf\" style=\"background:#E3A648\"><span class=\"ds-cat\">Data Analytics</span><span class=\"ds-cols\"><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span><span class=\"ds-col\"><i style=\"background:#1E2B3C\"></i><i style=\"background:#1E2B3C\"></i></span></span></div><div class=\"ds-body\"><h3>Power BI</h3><p>Turn raw data into clear, interactive reports.</p><dl><div><dd>30–40</dd><dt>hours</dt></div><div><dd>20</dd><dt>sessions</dt></div><div><dd>8</dd><dt>parts</dt></div></dl><a href=\"#\">View details</a></div></article>",
+      "css": ".ds-card{width:340px;background:#fff;color:#13212D;font-family:Archivo,system-ui,sans-serif}.ds-pf{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:20px}.ds-cat{font-size:.9375rem;font-weight:600}.ds-cols{display:grid;grid-template-columns:repeat(8,1fr);gap:6%;align-items:end}.ds-col{display:flex;flex-direction:column-reverse;gap:.3rem;transition:transform .5s ease-out}.ds-card:hover .ds-col{transform:translateY(-4px)}.ds-col i{display:block;aspect-ratio:1}.ds-body{padding:28px}.ds-body h3{margin:0;font-size:1.75rem;font-weight:750;line-height:1.12;letter-spacing:-.02em}.ds-body p{margin:12px 0 0;line-height:1.55}.ds-body dl{display:flex;gap:32px;margin:32px 0 0;font-variation-settings:\"wdth\" 118;font-variant-numeric:tabular-nums}.ds-body dd{margin:0;font-size:1.75rem;font-weight:800;line-height:1;letter-spacing:-.025em}.ds-body dt{margin-top:6px;font-size:.875rem;font-weight:500;color:#475561;font-variation-settings:\"wdth\" 100}.ds-body a{display:inline-block;margin-top:28px;font-weight:600;color:#16707C;text-decoration:underline 2px #5CC8D4;text-underline-offset:.22em}.ds-card:hover .ds-body a{color:#13212D}"
+    },
+    {
+      "name": "Section Rail",
+      "kind": "nav",
+      "refersTo": "section-rail",
+      "description": "Sticky right-edge rail: passed sections filled, current a wide teal pill, upcoming faint. Labels on hover or focus.",
+      "html": "<ul class=\"ds-rail\"><li><a href=\"#\" aria-label=\"Home\"><i class=\"p\"></i></a></li><li><a href=\"#\" aria-label=\"About Us\"><i class=\"p\"></i></a></li><li><a href=\"#\" aria-current=\"true\" aria-label=\"Courses\"><span>Courses</span><i class=\"c\"></i></a></li><li><a href=\"#\" aria-label=\"Reviews\"><i></i></a></li><li><a href=\"#\" aria-label=\"All Topics\"><i></i></a></li></ul>",
+      "css": ".ds-rail{list-style:none;margin:0;padding:24px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;background:#fff;font-family:Archivo,system-ui,sans-serif}.ds-rail a{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:24px}.ds-rail span{padding:2px 8px;background:#13212D;color:#fff;font-size:.875rem;font-weight:600;opacity:0;transition:opacity .2s}.ds-rail a:hover span,.ds-rail a:focus-visible span{opacity:1}.ds-rail i{display:block;height:8px;width:8px;border-radius:9999px;background:rgba(19,33,45,.25);transition:all .3s}.ds-rail i.p{background:#13212D}.ds-rail i.c{width:24px;background:#5CC8D4}.ds-rail a:hover i:not(.c):not(.p){width:16px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annual Report",
+    "overview": "**Creative North Star: \"The Annual Report\"**\n\nAALAG's curriculum is real, structured data, so the site reads as a well-made corporate annual report: very large type, flat full-bleed fields of colour, and the programmes drawn as data. Every programme picture is its own structure (one column or row per part, one square per session), so counting the squares gives the curriculum. One typeface, Archivo, does all the work through weight and its width axis; figures open up wide, text stays at normal width.\n\nThe ground is white, the ink is the logo's deep navy, and whole sections switch to navy, the pale tone step, or a solid teal field rather than sitting in cards. Depth comes from tone, never from shadow. Teal belongs to the primary action and to whatever is live; each programme owns one hue, used only to encode that programme. Round means pressable; everything else is square.\n\nThe site refuses the edtech default: no dark hero with glowing gradients, no glass panels, no rows of icon cards, no invented numbers. Content density is low and sections sit far apart; inside a section the spacing tightens.",
+    "keyCharacteristics": [
+      "One family (Archivo, variable weight and width), hierarchy by weight 500 to 800 and width 100 to 125.",
+      "Flat colour fields as section grounds: white, tone step, navy, teal, and the programme hue on course pages.",
+      "Curricula drawn as square-per-session charts from `courses.json`, never as decoration.",
+      "Pill shape reserved for controls; panels, media, fields and charts are square.",
+      "No shadows, gradients, blur, hairline dividers or outlines at rest.",
+      "Client-pinned elements (lockup, three-line hero, one-line tagline, cursor, programme hues, rail, carousel, section order) are part of the system, not page decisions."
+    ],
+    "rules": [
+      {
+        "name": "The Accent Belongs To The Live Thing Rule",
+        "body": "Logo teal fills the primary action and the one current state, and underlines links. It is not a decorative colour, a heading colour, or a background for content blocks other than the single call-to-action field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Only Hue Rule",
+        "body": "Programme hues appear only where they encode that programme: its card field, its course-page header, its squares in the hero figure. Never as section backgrounds elsewhere or as generic accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teal Text Rule",
+        "body": "Teal text on a light ground is always teal-ink; the logo teal is a fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "No second typeface. Hierarchy comes from weight and from the width axis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide Figures Rule",
+        "body": "Numbers that are the content (counts, hours, the tagline) set wide; words beside them return to normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "A section heading has no small label above it. The heading names the section; an intro sentence may sit under it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pinned Lines Rule",
+        "body": "The hero headline is exactly three lines (\"Build Skills.\" / \"Build Confidence.\" / \"Build Your Future.\") that never wrap, and \"Empowering Skills • Enabling Growth\" in the footer stays on one line; both are sized from the container width, not chosen from a scale. Any change to their grid share must retune the divisor.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tone Not Shadow Rule",
+        "body": "Depth is a change of field colour. No box-shadow, glow, gradient, glass or hairline divider anywhere.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Round Means Pressable Rule",
+        "body": "If it is not interactive, it has square corners.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do make WhatsApp the primary action everywhere: the teal pill, linking to the client's `wa.me` address.",
+      "Do draw programmes from `courses.json` as square-per-session charts in that programme's field hue and ink; give every new programme its own hue pair.",
+      "Do keep the header lockup exactly as pinned: \"AALAG\" large, \"All About Learn And Grow\" and \"An Online EdTech Training Platform\" small beneath it.",
+      "Do keep the hero headline on three non-wrapping lines and \"Empowering Skills • Enabling Growth\" on one line, sized from the container width.",
+      "Do keep the custom cursor, the sticky section rail, the sliding course carousel and the animated card figures; each degrades to nothing missing when script or motion is off.",
+      "Do keep reviews directly above the \"Learn Skills That Matter\" topic catalogue.",
+      "Do separate surfaces by tone (white, tone step, navy, mist) and set figures in Archivo's wide width with tabular numerals.",
+      "Do use teal-ink for any teal text on a light ground and swap the focus ring colour to what reads on each field.",
+      "Do take every word, number and name from the client's material; where something is missing, leave room for it."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, glows, glass, blur or hairline dividers.",
+      "Don't put a kicker or eyebrow label above a section heading.",
+      "Don't round anything that cannot be pressed, or square off a control.",
+      "Don't use logo teal as text on white, as a heading colour, or as decoration beyond the primary action, the live state, link underlines and the single call-to-action field.",
+      "Don't use a programme hue outside that programme's own field and squares.",
+      "Don't add a second typeface or set body text in the wide widths.",
+      "Don't invent counts, ratings, placement rates, fees, trainer names, logos or photography.",
+      "Don't auto-scroll the reviews."
+    ]
+  }
+}
