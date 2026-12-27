@@ -45,9 +45,9 @@ export default function CourseCarousel({ courses }: { courses: Course[] }) {
     const target = slides[Math.min(index, limit)];
     if (!target) return;
 
-    const maxScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    const left = target.offsetLeft - track.offsetLeft;
-    setOffset(Math.min(left, maxScroll));
+    // Every stop starts on a card's left edge. The last stop leaves the peek area empty on
+    // the right rather than clamping flush right, which left a sliver of the previous card.
+    setOffset(target.offsetLeft - track.offsetLeft);
   }, [index, courses.length]);
 
   useEffect(() => {

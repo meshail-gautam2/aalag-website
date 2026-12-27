@@ -49,18 +49,18 @@ export default function CurriculumFigure({ courses }: { courses: Course[] }) {
 
       <figcaption id="curriculum-caption" className="mt-7">
         <span className="block text-[0.9375rem] text-brand-muted">{course.subtitle}</span>
-        <span className="w-wide tabular mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-1 font-extrabold tracking-tight text-brand-dark">
-          <span className="text-[2.5rem] leading-none sm:text-[3.25rem]">
+        <span className="w-extra tabular mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2 font-extrabold tracking-[-0.03em] text-brand-dark">
+          <span className="text-[3rem] leading-[0.95] sm:text-[4rem] lg:text-[clamp(3.5rem,5.2vw,5rem)]">
             {sessions}
-            <span className="ml-1.5 text-lg font-semibold tracking-normal">sessions</span>
+            <span className="w-normal ml-2 text-lg font-semibold tracking-normal">sessions</span>
           </span>
-          <span className="text-[2.5rem] leading-none sm:text-[3.25rem]">
+          <span className="text-[3rem] leading-[0.95] sm:text-[4rem] lg:text-[clamp(3.5rem,5.2vw,5rem)]">
             {course.modules.length}
-            <span className="ml-1.5 text-lg font-semibold tracking-normal">parts</span>
+            <span className="w-normal ml-2 text-lg font-semibold tracking-normal">parts</span>
           </span>
-          <span className="text-[2.5rem] leading-none sm:text-[3.25rem]">
+          <span className="text-[3rem] leading-[0.95] sm:text-[4rem] lg:text-[clamp(3.5rem,5.2vw,5rem)]">
             {course.duration.replace(/\s*Hours?/i, '')}
-            <span className="ml-1.5 text-lg font-semibold tracking-normal">hours</span>
+            <span className="w-normal ml-2 text-lg font-semibold tracking-normal">hours</span>
           </span>
         </span>
       </figcaption>

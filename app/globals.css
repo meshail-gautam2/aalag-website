@@ -141,6 +141,11 @@
     font-variation-settings: 'wdth' 125;
   }
 
+  /* Labels set beside wide figures return to the text width. */
+  .w-normal {
+    font-variation-settings: 'wdth' 100;
+  }
+
   /* ---- Controls. Round means pressable. --------------------------------------- */
 
   .btn {

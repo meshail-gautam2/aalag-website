@@ -57,13 +57,14 @@ export default function FAQ() {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-pad bg-brand-light">
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="container-page grid gap-x-10 gap-y-12 lg:grid-cols-12">
+        {/* The heading spans the full measure so it holds one line on desktop. */}
+        <h2 id="faq-title" className="t-h2 reveal lg:col-span-12">
+          Frequently Asked Questions
+        </h2>
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <h2 id="faq-title" className="t-h2 reveal">
-              Common Questions
-            </h2>
-            <p className="reveal mt-6 max-w-sm leading-relaxed text-brand-dark">
+            <p className="reveal max-w-sm text-[1.1875rem] font-medium leading-relaxed text-brand-dark">
               Not answered here?{' '}
               <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="link">
                 Message us on WhatsApp

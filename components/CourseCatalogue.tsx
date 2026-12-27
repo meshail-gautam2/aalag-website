@@ -36,7 +36,7 @@ export default function CourseCatalogue() {
             >
               <h3
                 id={`cat-${group.id}`}
-                className="min-h-[2.6em] text-xl font-bold leading-tight tracking-tight text-brand-accent"
+                className="min-h-[2.6em] text-xl font-bold leading-tight tracking-tight text-white"
               >
                 {group.title}
               </h3>

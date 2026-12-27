@@ -42,7 +42,7 @@ export default function HowItWorks() {
               >
                 <span
                   aria-hidden="true"
-                  className={`block h-2 ${index === STEPS.length - 1 ? 'bg-brand-accent' : 'bg-brand-dark'}`}
+                  className="block h-2 bg-brand-dark"
                 />
                 <h3 className="w-wide mt-6 text-[1.75rem] font-extrabold leading-none tracking-[-0.03em]">
                   <span className="sr-only">Step {index + 1}: </span>

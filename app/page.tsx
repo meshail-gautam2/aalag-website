@@ -38,13 +38,15 @@ export default function HomePage() {
       <Testimonials />
       <CourseCatalogue />
 
-      <ServicesSection />
-      <HowItWorks />
-      <LearningApproach />
+      {/* Why, then how we teach, then what we offer; How It Works and its teal call to action
+          lead straight into questions and contact, so the page ends on the enquiry. */}
       <WhyAalag />
+      <LearningApproach />
+      <ServicesSection />
       {/* Video library is parked until the client supplies YouTube links.
           To bring it back: import VideosSection and render it here —
           components/VideosSection.tsx is ready. */}
+      <HowItWorks />
       <FAQ />
       <ContactSection />
     </>

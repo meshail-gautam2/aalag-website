@@ -84,7 +84,7 @@ export default function Hero() {
               >
                 <span
                   aria-hidden="true"
-                  className="mt-[0.45em] h-2.5 w-2.5 shrink-0 bg-brand-accent"
+                  className="mt-[0.45em] h-2.5 w-2.5 shrink-0 bg-white/40"
                 />
                 {item}
               </li>

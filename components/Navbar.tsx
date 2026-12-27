@@ -53,12 +53,12 @@ export default function Navbar() {
       >
         <Logo size={40} />
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-[0.9375rem] font-medium text-brand-dark decoration-brand-accent underline-offset-[0.4em] transition-colors hover:underline"
+                className="whitespace-nowrap text-[0.9375rem] font-medium text-brand-dark decoration-brand-accent decoration-2 underline-offset-[0.4em] transition-colors hover:underline"
               >
                 {link.label}
               </Link>
@@ -71,7 +71,7 @@ export default function Navbar() {
             href={SITE.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary hidden !min-h-[2.75rem] !px-5 !py-2 lg:inline-flex"
+            className="btn-primary hidden whitespace-nowrap !min-h-[2.75rem] !px-5 !py-2 lg:inline-flex"
           >
             <MessageCircle size={17} aria-hidden="true" />
             Enquire Now

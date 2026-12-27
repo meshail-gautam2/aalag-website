@@ -113,7 +113,7 @@ export default function Testimonials() {
       <div className="container-page">
         <SectionHeading
           id="reviews-title"
-          title="Learner Reviews"
+          title="What Our Learners Say"
           intro="From learners on our HR, Power BI, Data Analyst and MS Office programmes."
         />
 

@@ -17,10 +17,10 @@ const SECTIONS = [
   { id: 'courses', label: 'Courses' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'catalogue', label: 'All Topics' },
+  { id: 'why', label: 'Why AALAG' },
+  { id: 'approach', label: 'Our Approach' },
   { id: 'services', label: 'Services' },
   { id: 'how-it-works', label: 'How It Works' },
-  { id: 'approach', label: 'Our Approach' },
-  { id: 'why', label: 'Why AALAG' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ];

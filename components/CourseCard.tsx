@@ -48,14 +48,14 @@ export default function CourseCard({ course }: { course: Course }) {
           </Link>
         </h3>
         {course.subtitle && (
-          <p className="mt-1.5 text-[0.9375rem] font-semibold text-brand-tealInk">
+          <p className="mt-1.5 text-[0.9375rem] font-semibold text-brand-muted">
             {course.subtitle}
           </p>
         )}
         <p className="mt-3 leading-relaxed text-brand-dark">{course.shortDescription}</p>
 
         {/* Figures: animated once when the card enters view, true values by default. */}
-        <dl className="w-wide tabular mt-auto grid grid-cols-3 gap-3 pt-8">
+        <dl className="w-wide tabular mt-auto flex flex-wrap gap-x-6 gap-y-4 pt-8 sm:gap-x-8">
           <div>
             <dt className="sr-only">Hours</dt>
             <dd className="text-[1.75rem] font-extrabold leading-none tracking-tight">

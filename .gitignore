@@ -19,3 +19,6 @@ next-env.d.ts
 # Everything the site actually uses has been copied into /public — keeping the originals
 # out of git stops the repo ballooning. Remove this line if you want them versioned.
 AALAG/
+
+# Screenshot captures for design review (regenerated on demand)
+.impeccable/review/

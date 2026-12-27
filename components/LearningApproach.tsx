@@ -60,7 +60,7 @@ export default function LearningApproach() {
               className="reveal flex items-baseline gap-x-4"
               style={delay(index * 90)}
             >
-              <span className={index === CYCLE.length - 1 ? 'text-brand-accent' : 'text-white'}>
+              <span className="text-white">
                 {step}
               </span>
               {index < CYCLE.length - 1 && (
@@ -83,7 +83,7 @@ export default function LearningApproach() {
                 className="reveal flex gap-3.5 text-lg font-semibold leading-snug"
                 style={delay(index * 60)}
               >
-                <span aria-hidden="true" className="dot text-brand-accent" />
+                <span aria-hidden="true" className="dot text-white/40" />
                 {item}
               </li>
             ))}
@@ -96,7 +96,7 @@ export default function LearningApproach() {
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {PERSONAS.map((persona, index) => (
               <li key={persona.title} className="reveal" style={delay(index * 70)}>
-                <h4 className="text-xl font-bold leading-tight tracking-tight text-brand-accent">
+                <h4 className="text-xl font-bold leading-tight tracking-tight text-white">
                   {persona.title}
                 </h4>
                 <p className="mt-3 leading-relaxed text-white/85">{persona.body}</p>

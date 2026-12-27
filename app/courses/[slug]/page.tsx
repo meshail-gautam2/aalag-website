@@ -62,10 +62,9 @@ export default function CourseDetailPage({ params }: PageProps) {
 
           <div className="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="font-semibold text-brand-dark">{course.category}</p>
               <h1
                 id="course-title"
-                className="mt-3 text-[clamp(2.5rem,6.2vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-brand-dark"
+                className="text-[clamp(2.5rem,6.2vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-brand-dark"
               >
                 {course.title}
               </h1>
