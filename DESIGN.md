@@ -164,7 +164,7 @@ The site refuses the edtech default: no dark hero with glowing gradients, no gla
 - Curricula drawn as square-per-session charts from `courses.json`, never as decoration.
 - Pill shape reserved for controls; panels, media, fields and charts are square.
 - No shadows, gradients, blur, hairline dividers or outlines at rest.
-- Client-pinned elements (lockup, three-line hero, one-line tagline, cursor, programme hues, rail, carousel, section order) are part of the system, not page decisions.
+- Client-pinned elements (lockup, three-line hero, one-line tagline, normal system cursor, programme hues, rail, carousel, section order) are part of the system, not page decisions.
 
 ## Colors
 
@@ -172,7 +172,7 @@ A cool, two-colour logo palette (navy and teal) on white, with four programme hu
 
 ### Primary
 - **Logo Teal** (logo-teal): the fill of the one primary action (WhatsApp), the live state (active carousel dot, current rail marker, open FAQ toggle), the "Ready to Start Learning?" field, text selection, and link underlines. At 2:1 on white it never carries text on a light ground.
-- **Teal Ink** (teal-ink): teal that can carry text on white (5.3:1). Inline links, the lockup's middle line, hover text on contact details, the focus ring, the caret, and the cursor dot.
+- **Teal Ink** (teal-ink): teal that can carry text on white (5.3:1). Inline links, the lockup's middle line, hover text on contact details, the focus ring, and the caret.
 
 ### Secondary
 - **Programme hues** (programme-*-field with programme-*-ink): one distinct colour per course, owner-requested. The field colour fills the course card's figure area and the whole header band of the course page; the paired ink colours the session squares drawn on it. Mastering HR is teal, Power BI amber, Excel green, MS Office blue. A new programme gets a new hue and a dark ink of the same family; it never reuses another's.
@@ -284,11 +284,11 @@ The hero's one live element: a tone-step figure with the programme switcher, the
 ### Course Carousel
 A sliding track (owner request), one card on phones, two from 640px, three from 1024px, with the next card peeking 40 to 64px. The track slides over 700ms on a soft ease-out. Controls: pill dots (the current one a 36px teal pill) and two 48px navy arrow buttons. Each card's hours, sessions and parts count up once when the card enters view, starting from their true values in the markup.
 
-### Custom Cursor
-Owner-requested: a 6px teal-ink dot that tracks closely plus a 38px ring at teal-ink 45% that trails and grows to 64px with a 20% teal fill over interactive elements. The native cursor stays visible underneath. Hidden on touch and coarse pointers and under reduced motion.
+### Cursor
+The normal system cursor. The owner had the custom dot-and-ring cursor removed; do not add one back.
 
 ### Motion
-Content is visible by default; only when `html.js` is set (inline in the head, removed after 2.5s if the bundle never starts) do `.reveal` elements start 24px low and transparent, rising over 700ms on cubic-bezier(0.16, 1, 0.3, 1) with per-item delays of 60 to 80ms. Reduced motion keeps every piece of content and drops the travel: reveals show immediately, the cursor hides, the carousel jumps, and all transitions collapse.
+Content is visible by default; only when `html.js` is set (inline in the head, removed after 2.5s if the bundle never starts) do `.reveal` elements start 24px low and transparent, rising over 700ms on cubic-bezier(0.16, 1, 0.3, 1) with per-item delays of 60 to 80ms. Reduced motion keeps every piece of content and drops the travel: reveals show immediately, the carousel jumps, and all transitions collapse.
 
 ## Do's and Don'ts
 
@@ -297,7 +297,7 @@ Content is visible by default; only when `html.js` is set (inline in the head, r
 - **Do** draw programmes from `courses.json` as square-per-session charts in that programme's field hue and ink; give every new programme its own hue pair.
 - **Do** keep the header lockup exactly as pinned: "AALAG" large, "All About Learn And Grow" and "An Online EdTech Training Platform" small beneath it.
 - **Do** keep the hero headline on three non-wrapping lines and "Empowering Skills • Enabling Growth" on one line, sized from the container width.
-- **Do** keep the custom cursor, the sticky section rail, the sliding course carousel and the animated card figures; each degrades to nothing missing when script or motion is off.
+- **Do** keep the normal system cursor (no custom cursor), the sticky section rail, the sliding course carousel and the animated card figures; each degrades to nothing missing when script or motion is off.
 - **Do** keep reviews directly above the "Learn Skills That Matter" topic catalogue.
 - **Do** separate surfaces by tone (white, tone step, navy, mist) and set figures in Archivo's wide width with tabular numerals.
 - **Do** use teal-ink for any teal text on a light ground and swap the focus ring colour to what reads on each field.

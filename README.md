@@ -129,11 +129,6 @@ Each item below is marked with a comment in the code.
   detached nodes, leaving whole sections invisible.
 - **Reduced motion** is respected throughout: the carousel, marquee, reveals and counters all
   fall back to a static state under `prefers-reduced-motion`.
-- **Custom pointer** (`components/Cursor.tsx`) is a dot that tracks the mouse closely plus
-  a ring that trails behind it and expands over links, buttons and inputs. It only runs for
-  fine pointers, is disabled under `prefers-reduced-motion`, and sits *on top of* the native
-  cursor rather than replacing it — so nothing is lost if the script fails. Add `data-hot`
-  to any element to make the ring react to it.
 - **Course gradients** (`accent` / `accentTo` in `data/courses.json`) lean toward each
   subject's own colour — teal for HR, amber for Power BI, green for Excel, blue for MS
   Office — all anchored on the brand navy so the set still reads as one family.

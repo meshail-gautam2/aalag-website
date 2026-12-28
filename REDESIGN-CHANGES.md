@@ -41,6 +41,7 @@ the client's own content document, brochures and reviews. Nothing was made up.
 | Contact | Details in a tidy list, the form on the right. It still says online enquiries are not switched on yet. |
 | Footer | "Empowering Skills • Enabling Growth" runs huge across the top, always on one line. |
 | Course pages | The top of each page is filled with the course colour and shows its 8 parts as squares, like the cover of a report. The small category label above the course name is gone. |
+| Mouse pointer | Back to the normal cursor. The teal dot-and-ring that followed the mouse is gone. |
 | Side progress rail | Labels show only when you hover, so they never cover text. It changes colour to stay visible on dark, teal and white sections. |
 
 ## Behind the scenes

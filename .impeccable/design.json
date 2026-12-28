@@ -204,7 +204,7 @@
       {
         "name": "ease-reveal",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Scroll reveals (700ms, 24px rise), session-square draw-in (520ms), cursor ring growth (300ms)."
+        "purpose": "Scroll reveals (700ms, 24px rise), session-square draw-in (520ms)."
       },
       {
         "name": "ease-carousel",
@@ -254,7 +254,7 @@
       "Header lockup: AALAG large + \"All About Learn And Grow\" + \"An Online EdTech Training Platform\"",
       "Hero headline: three non-wrapping lines",
       "\"Empowering Skills • Enabling Growth\" on one line",
-      "Custom cursor (dot + trailing ring)",
+      "Normal system cursor (custom cursor removed by the owner)",
       "One distinct colour per course (accent field + accentTo ink)",
       "Animated figures on course cards",
       "Sticky section rail",
@@ -350,7 +350,7 @@
       "Curricula drawn as square-per-session charts from `courses.json`, never as decoration.",
       "Pill shape reserved for controls; panels, media, fields and charts are square.",
       "No shadows, gradients, blur, hairline dividers or outlines at rest.",
-      "Client-pinned elements (lockup, three-line hero, one-line tagline, cursor, programme hues, rail, carousel, section order) are part of the system, not page decisions."
+      "Client-pinned elements (lockup, three-line hero, one-line tagline, normal system cursor, programme hues, rail, carousel, section order) are part of the system, not page decisions."
     ],
     "rules": [
       {
@@ -404,7 +404,7 @@
       "Do draw programmes from `courses.json` as square-per-session charts in that programme's field hue and ink; give every new programme its own hue pair.",
       "Do keep the header lockup exactly as pinned: \"AALAG\" large, \"All About Learn And Grow\" and \"An Online EdTech Training Platform\" small beneath it.",
       "Do keep the hero headline on three non-wrapping lines and \"Empowering Skills • Enabling Growth\" on one line, sized from the container width.",
-      "Do keep the custom cursor, the sticky section rail, the sliding course carousel and the animated card figures; each degrades to nothing missing when script or motion is off.",
+      "Do keep the normal system cursor (no custom cursor), the sticky section rail, the sliding course carousel and the animated card figures; each degrades to nothing missing when script or motion is off.",
       "Do keep reviews directly above the \"Learn Skills That Matter\" topic catalogue.",
       "Do separate surfaces by tone (white, tone step, navy, mist) and set figures in Archivo's wide width with tabular numerals.",
       "Do use teal-ink for any teal text on a light ground and swap the focus ring colour to what reads on each field.",

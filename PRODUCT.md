@@ -75,7 +75,8 @@ the facts are the client's)*
 - Hero headline, specified by the client: "Build Skills." / "Build Confidence." /
   "Build Your Future." on three lines, never wrapping.
 - "Empowering Skills • Enabling Growth" stays on one line.
-- Owner-requested features that stay: custom cursor (dot plus trailing ring), distinct gradient
+- Owner-requested features that stay: the normal system cursor (the custom cursor was removed
+  at the owner's request), distinct gradient
   per course card, animated figures on course cards, sticky section rail, reviews placed above
   the "Learn Skills That Matter" catalogue, WhatsApp link
   `https://wa.me/message/CM72C2XOLT7KA1`.

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
 
 import ChatAgent from '@/components/ChatAgent';
-import Cursor from '@/components/Cursor';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import RevealOnScroll from '@/components/RevealOnScroll';
@@ -82,7 +81,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ChatAgent />
         <RevealOnScroll />
-        <Cursor />
       </body>
     </html>
   );

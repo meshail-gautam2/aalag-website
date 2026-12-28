@@ -15,8 +15,8 @@ mostly on a phone, deciding whether a programme fits. Action: start a WhatsApp c
 specific programme. Proof on hand: the real curriculum (parts, session counts, hours), six real
 reviews with photos, the 33-topic catalogue. No invented numbers, names or claims.
 
-Constraints: client-pinned header lockup, three-line hero headline, logo navy and teal, owner-requested
-cursor, per-programme colour, animated course figures, section rail, sliding course carousel, reviews
+Constraints: client-pinned header lockup, three-line hero headline, logo navy and teal, normal
+system cursor (custom cursor removed by the owner), per-programme colour, animated course figures, section rail, sliding course carousel, reviews
 above the catalogue. Static export, no backend.
 
 Run notes: unattended overnight run. The direction round was not served to the owner; the assigned
